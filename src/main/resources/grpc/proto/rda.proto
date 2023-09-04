@@ -1,0 +1,199 @@
+syntax = "proto3";
+import "google/protobuf/timestamp.proto";
+
+option java_package = "br.edu.ufrn.stubs";
+
+message Bool {
+  bool result = 1;
+}
+
+message Bools {
+  repeated bool result = 1;
+}
+
+message RequestHost {
+  string hostname = 1;
+}
+
+message RequestServer {
+  string hostname = 1;
+  string server = 2;
+}
+
+message Servers {
+  repeated string name = 1;
+}
+
+message RequestItemId {
+  string connectionId = 1;
+  string itemId = 2;
+}
+
+message Connection {
+  string connectionId = 1;
+}
+
+message SingleValue {
+  string itemId = 1;
+  Data value = 2;
+}
+
+message Values {
+  repeated SingleValue value = 1;
+}
+
+message Tag {
+  string idStr = 1;
+  string name = 2;
+  string description = 3;
+}
+
+message Tags {
+  repeated Tag tag = 1;
+}
+
+message Data {
+  google.protobuf.Timestamp instant = 1;
+  string value = 2;
+  TypeVariant type = 3;
+  Quality quality = 4;
+}
+
+message Node {
+  string item = 1;
+  string fullName = 2;
+  bool isLeaf = 3;
+}
+
+message Nodes {
+  repeated Node node = 1;
+}
+
+message RequestNode {
+  string connectionId = 1;
+  string node = 2;
+}
+
+message RequestGroup {
+  string connectionId = 1;
+  string groupName = 2;
+  float percentDeadband = 3;
+  int32 updateRate = 4;
+}
+
+message RequestGroupName {
+  string connectionId = 1;
+  string groupName = 2;
+}
+
+message RequestItem {
+  string connectionId = 1;
+  string groupName = 2;
+  repeated string itemId = 3;
+}
+
+message SingleAddItemResponse {
+  string itemId = 1;
+  bool error = 2;
+  string message = 3;
+}
+
+message ItemResponse {
+  repeated SingleAddItemResponse result = 1;
+}
+message Group {
+  string groupName = 1;
+  float percentDeadband = 2;
+  int32 updateRate = 3;
+  bool error = 4;
+  string message = 5;
+}
+
+message WriteValue {
+  string itemId = 1;
+  string value = 2;
+}
+
+message RequestWrite {
+  string connectionId = 1;
+  repeated WriteValue values = 2;
+}
+
+message RequestConnection {
+  string connectionId = 1;
+}
+
+enum Quality{
+  GOOD = 0;
+  BAD = 1;
+  UNCERTAIN = 2;
+}
+
+enum TypeVariant {
+    VT_EMPTY = 0;
+    VT_NULL = 1;
+    VT_I1 = 2;
+    VT_I2 = 3;
+    VT_I4 = 4;
+    VT_R4 = 5;
+    VT_R8 = 6;
+    VT_CY = 7;
+    VT_DECIMAL = 8;
+    VT_DATE = 9;
+    VT_BSTR = 10;
+    VT_BOOL = 11;
+    VT_UI1 = 12;
+    VT_UI2 = 13;
+    VT_UI4 = 14;
+    VT_I8 = 15;
+    VT_UI8 = 16;
+    VT_ARRAY_I1 = 17;
+    VT_ARRAY_I2 = 18;
+    VT_ARRAY_I4 = 19;
+    VT_ARRAY_R4 = 20;
+    VT_ARRAY_R8 = 21;
+    VT_ARRAY_CY = 22;
+    VT_ARRAY_DECIMAL = 23;
+    VT_ARRAY_DATE = 24;
+    VT_ARRAY_BSTR = 25;
+    VT_ARRAY_BOOL = 26;
+    VT_ARRAY_UI1 = 27;
+    VT_ARRAY_UI2 = 28;
+    VT_ARRAY_UI4 = 29;
+    VT_ARRAY_I8 = 30;
+    VT_ARRAY_UI8 = 31;
+}
+
+message ItemProperties {
+  string itemId = 1;
+  TypeVariant type = 2;
+  string description = 3;
+  bool canRead = 4;
+  bool canWrite = 5;
+  double scanRate = 6;
+  string engUnit = 7;
+  double highRange = 8;
+  double lowRange = 9;
+  double highEu = 10;
+  double lowEu = 11;
+  string contactCloseLabel = 12;
+  string contactOpenLabel = 13;
+}
+
+service RDA {
+  rpc listServers(RequestHost) returns (Servers);
+  rpc connect(RequestServer) returns (Connection);
+  rpc isConnected(RequestConnection) returns (Bool);
+  rpc browseNode(RequestNode) returns (Nodes);
+  rpc createGroup(RequestGroup) returns (Group);
+  rpc existsGroup(RequestGroupName) returns (Bool);
+  rpc startStream(RequestGroupName) returns (stream SingleValue);
+  rpc removeGroup(RequestGroupName) returns (Bool);
+  rpc addItems(RequestItem) returns (ItemResponse);
+  rpc removeItems(RequestItem) returns (ItemResponse);
+  rpc readCurrentValue(RequestItemId) returns (SingleValue);
+  rpc readCurrentValues(RequestGroupName) returns (Values);
+  rpc writeValues(RequestWrite) returns (Bools);
+  rpc getItemProperties(RequestItemId) returns (ItemProperties);
+  rpc disconnect(RequestConnection) returns (Bool);
+}
