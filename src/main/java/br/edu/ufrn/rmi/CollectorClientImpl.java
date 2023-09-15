@@ -2,15 +2,13 @@ package br.edu.ufrn.rmi;
 
 import br.edu.ufrn.stubs.RDAGrpc;
 import br.edu.ufrn.stubs.RDAGrpc.RDABlockingStub;
-import br.edu.ufrn.stubs.Rda.Connection;
-import br.edu.ufrn.stubs.Rda.Group;
-import br.edu.ufrn.stubs.Rda.RequestGroup;
-import br.edu.ufrn.stubs.Rda.RequestServer;
+import br.edu.ufrn.stubs.Rda.*;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+import java.util.Iterator;
 
 public class CollectorClientImpl extends UnicastRemoteObject implements CollectorClient {
 
@@ -36,6 +34,16 @@ public class CollectorClientImpl extends UnicastRemoteObject implements Collecto
     @Override
     public Group createGroup(RequestGroup cg) {
         return rdaBlockingStub.createGroup(cg);
+    }
+
+    @Override
+    public ItemResponse addItems(RequestItem ri) throws RemoteException {
+        return rdaBlockingStub.addItems(ri);
+    }
+
+    @Override
+    public Iterator<SingleValue> startStream(RequestGroupName rgn) throws RemoteException {
+        return rdaBlockingStub.startStream(rgn);
     }
 
 
