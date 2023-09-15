@@ -46,5 +46,10 @@ public class CollectorClientImpl extends UnicastRemoteObject implements Collecto
         return rdaBlockingStub.startStream(rgn);
     }
 
+    @Override
+    public SingleValue readCurrentValue(RequestItemId rii) throws RemoteException {
+        return rdaBlockingStub.readCurrentValue(rii);
+    }
+
 
 }

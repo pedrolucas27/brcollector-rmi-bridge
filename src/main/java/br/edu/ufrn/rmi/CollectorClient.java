@@ -16,4 +16,6 @@ public interface CollectorClient extends Remote  {
 
     Iterator<SingleValue> startStream(RequestGroupName rgn) throws RemoteException;
 
+    SingleValue readCurrentValue(RequestItemId rii) throws RemoteException;
+
 }
