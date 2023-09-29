@@ -1,0 +1,398 @@
+package br.edu.ufrn.bridge;
+
+import br.edu.ufrn.grpc.RDAGrpc;
+import br.edu.ufrn.grpc.RDAGrpc.*;
+import br.edu.ufrn.grpc.Rda.*;
+import br.ufrn.lii.brcollector.connection.rmi.RequestRDA;
+import br.ufrn.lii.commonsdomain.GenericData;
+import br.ufrn.lii.commonsdomain.ProcessVariableSubscription;
+import br.ufrn.lii.commonsdomain.Quality;
+import br.ufrn.lii.commonsdomain.TagItemGroup;
+import br.ufrn.lii.commonsdomain.process.ProcessData;
+import br.ufrn.lii.commonsdomain.process.TagItem;
+import br.ufrn.lii.commonsdomain.process.history.TagInfo;
+import br.ufrn.lii.commonsdomain.process.realtime.RealtimeProcessCallback;
+import io.grpc.ManagedChannel;
+import io.grpc.ManagedChannelBuilder;
+import io.grpc.stub.StreamObserver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
+
+    private String host;
+    private String server;
+    private ManagedChannel managedChannel;
+    private Connection connection;
+    private RDABlockingStub rdaBlockingStub;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    protected RequestRDAImpl(String host, String server) throws RemoteException {
+        super();
+        this.host = host;
+        this.server = server;
+        setup();
+    }
+
+    private void setup(){
+        this.managedChannel = ManagedChannelBuilder
+                .forAddress("10.7.155.161", 5050)
+                .usePlaintext()
+                .build();
+    }
+
+    @Override
+    public boolean connect() throws RemoteException {
+        logger.info("Preparando conexão no servidor = {}", this.server);
+
+        this.rdaBlockingStub = RDAGrpc.newBlockingStub(this.managedChannel);
+
+        RequestServer requestServer = RequestServer.newBuilder()
+                .setHostname(this.host)
+                .setServer(this.server)
+                .build();
+        this.connection = this.rdaBlockingStub.connect(requestServer);
+
+        boolean connectionEstablished = Objects.nonNull(this.connection);
+        if(connectionEstablished){
+            logger.info("Conexão realizada.");
+        }else{
+            logger.debug("Falha ao tentar estabelecer conexão.");
+        }
+
+        return connectionEstablished;
+    }
+
+    @Override
+    public boolean disconnect() throws RemoteException {
+        logger.info("Fechando a conexão com o servidor = {}", this.server);
+
+        isConnected();
+
+        RequestConnection requestConnection = RequestConnection.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .build();
+        Bool result = this.rdaBlockingStub.disconnect(requestConnection);
+
+        return result.getResult();
+    }
+
+    @Override
+    public boolean isConnected() throws RemoteException {
+        logger.info("Checando conexão...");
+        validateGrpcConnection();
+
+        RequestConnection requestConnection = RequestConnection.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .build();
+
+        return this.rdaBlockingStub.isConnected(requestConnection).getResult();
+    }
+
+    @Override
+    public String getServerName() throws RemoteException {
+        return this.server;
+    }
+
+    @Override
+    public boolean supportsHierarchialListing() throws RemoteException {
+        int x = 0;
+        return false;
+    }
+
+    @Override
+    public List<TagItem> searchTagItems(String mask) throws RemoteException {
+        int a = 0;
+        return null;
+    }
+
+    @Override
+        public List<TagItem> browseNode(TagItem node) throws RemoteException {
+        isConnected();
+
+        String strNode = Objects.isNull(node) ? "" : node.getIdStr();
+        boolean hasChildren = Objects.equals(strNode, "") || node.hasChildren();
+
+        if(hasChildren){
+            RequestNode requestNode = RequestNode.newBuilder()
+                    .setConnectionId(this.connection.getConnectionId())
+                    .setNode(strNode)
+                    .build();
+            Nodes nodes = this.rdaBlockingStub.browseNode(requestNode);
+
+            return nodes.getNodeList().stream()
+                    .map(this::nodeToTagItem)
+                    .collect(Collectors.toList());
+        }
+
+        return new ArrayList<>();
+    }
+
+    @Override
+    public TagInfo getTagInfo(TagItem tagItem) throws RemoteException {
+        isConnected();
+
+        RequestItemId requestItemId = RequestItemId.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .setItemId(tagItem.getIdStr())
+                .build();
+        ItemProperties itemProperties = this.rdaBlockingStub.getItemProperties(requestItemId);
+
+        TagInfo tagInfo = new TagInfo(itemProperties.getItemId());
+        tagInfo.setDescription(itemProperties.getDescription());
+        tagInfo.setType(itemProperties.getType().name());
+        tagInfo.setRangeMin(String.valueOf(itemProperties.getLowRange()));
+        tagInfo.setRangeMax(String.valueOf(itemProperties.getHighRange()));
+        tagInfo.setEngUnit(itemProperties.getEngUnit());
+
+        return tagInfo;
+    }
+
+    @Override
+    public Map<String, TagInfo> getTagInfos(TagItem... tagItem) throws RemoteException {
+        Map<String, TagInfo> tagInfos = new HashMap<>();
+        for(TagItem element : tagItem){
+            tagInfos.put(element.getIdStr(), this.getTagInfo(element));
+        }
+        return tagInfos;
+    }
+
+    @Override
+    public ProcessVariableSubscription createSubscription(String name, boolean active, int updateRate, float deadBand, RealtimeProcessCallback callback) throws RemoteException {
+        logger.info("Preparando para realizar leitura assíncrona ...");
+
+        isConnected();
+
+        RequestGroup requestGroup = RequestGroup.newBuilder()
+                .setGroupName(name)
+                .setConnectionId(this.connection.getConnectionId())
+                .setPercentDeadband(deadBand)
+                .setUpdateRate(updateRate)
+                .build();
+        Group group = this.rdaBlockingStub.createGroup(requestGroup);
+
+        RequestGroupName requestGroupName = RequestGroupName.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .setGroupName(group.getGroupName())
+                .build();
+
+        try {
+            RDAStub stub = RDAGrpc.newStub(this.managedChannel);
+            stub.startStream(requestGroupName, new StreamObserver<SingleValue>() {
+                @Override
+                public void onNext(SingleValue singleValue) {
+                    logger.debug("Preparando envio de dado para o cliente: {} ", singleValue);
+
+                    try {
+                        callback.onDataChange(getReadItem(singleValue));
+                    } catch (RemoteException e) {
+                        logger.error("Erro no envio do dado:" + e.getCause());
+                    }
+                }
+
+                @Override
+                public void onError(Throwable throwable) {
+                    logger.error("Erro no fluxo gRPC: " + throwable.getCause());
+                }
+
+                @Override
+                public void onCompleted() {
+                    logger.info("Leitura assíncrona encerrada.");
+                }
+            });
+        } catch (Exception ex) {
+            logger.error("Erro na leitura assíncrona, motivo = " + ex.getCause());
+        }
+
+        return new ProcessVariableSubscription(name, active, deadBand, updateRate);
+    }
+
+
+    @Override
+    public boolean isSubscriptionActive(ProcessVariableSubscription subscription) throws RemoteException {
+        int h = 0;
+        return false;
+    }
+
+    @Override
+    public boolean removeSubscription(ProcessVariableSubscription subscription) throws RemoteException {
+        int h = 0;
+        return false;
+    }
+
+    @Override
+    public List<Boolean> addItemsToSubscription(ProcessVariableSubscription subscription, TagItem... tagItem) throws RemoteException {
+        isConnected();
+        logger.info("Adicionado...");
+        return this.addItemsToGroup(new TagItemGroup(subscription.getName()), tagItem);
+    }
+
+    @Override
+    public List<Boolean> removeItemsFromSubscription(ProcessVariableSubscription subscription, TagItem... tagItem) throws RemoteException {
+        int h = 0;
+        return null;
+    }
+
+    @Override
+    public TagItemGroup createGroup(String groupName) throws RemoteException {
+        isConnected();
+
+        RequestGroup requestGroup = RequestGroup.newBuilder()
+                .setGroupName(groupName)
+                .setConnectionId(this.connection.getConnectionId())
+                .build();
+        Group group = this.rdaBlockingStub.createGroup(requestGroup);
+
+        return new TagItemGroup(group.getGroupName());
+    }
+
+    @Override
+    public boolean removeGroup(TagItemGroup group) throws RemoteException {
+        isConnected();
+
+        RequestGroupName requestGroupName = RequestGroupName.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .setGroupName(group.getGroupName())
+                .build();
+
+        return this.rdaBlockingStub.removeGroup(requestGroupName).getResult();
+    }
+
+    @Override
+    public List<Boolean> addItemsToGroup(TagItemGroup group, TagItem... tagItem) throws RemoteException {
+        isConnected();
+
+        RequestItem requestItem = RequestItem.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .setGroupName(group.getGroupName())
+                .addAllItemId(Arrays.stream(tagItem).map(TagItem::getIdStr).collect(Collectors.toList()))
+                .build();
+
+        ItemResponse itemResponse = this.rdaBlockingStub.addItems(requestItem);
+        return itemResponse.getResultList()
+                .stream()
+                .map(SingleAddItemResponse::getError)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Boolean> removeItemsFromGroup(TagItemGroup group, TagItem... tagItem) throws RemoteException {
+        isConnected();
+
+        RequestItem requestItem = RequestItem.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .setGroupName(group.getGroupName())
+                .build();
+
+        ItemResponse itemResponse = this.rdaBlockingStub.removeItems(requestItem);
+        return itemResponse.getResultList()
+                .stream()
+                .map(SingleAddItemResponse::getError)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public ProcessData getCurrentValue(TagItem item) throws RemoteException {
+        isConnected();
+
+        RequestItemId requestItemId = RequestItemId.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .setItemId(item.getIdStr())
+                .build();
+        SingleValue singleValue = this.rdaBlockingStub.readCurrentValue(requestItemId);
+
+        return this.buildProcessData(singleValue);
+    }
+
+    @Override
+    public Map<TagItem, ProcessData> getCurrentValues(TagItemGroup tagGroup) throws RemoteException {
+        isConnected();
+
+        RequestGroupName requestGroupName = RequestGroupName.newBuilder()
+                .setGroupName(tagGroup.getGroupName())
+                .setConnectionId(this.connection.getConnectionId())
+                .build();
+        Values values = this.rdaBlockingStub.readCurrentValues(requestGroupName);
+
+        return this.listToMapProcessData(values);
+    }
+
+    @Override
+    public boolean writeValue(TagItem item, GenericData data) throws RemoteException {
+        int h = 0;
+        return false;
+    }
+
+    @Override
+    public List<Boolean> writeValues(Map<TagItem, GenericData> tagItemsToWrite) throws RemoteException {
+        isConnected();
+
+        List<WriteValue> writeValues = new ArrayList<>();
+        for(TagItem tagItem : tagItemsToWrite.keySet()){
+            WriteValue writeValue = WriteValue.newBuilder()
+                    .setItemId(tagItem.getIdStr())
+                    .setValue(tagItemsToWrite.get(tagItem).getStringValue())
+                    .build();
+            writeValues.add(writeValue);
+        }
+
+        RequestWrite requestWrite = RequestWrite.newBuilder()
+                .setConnectionId(this.connection.getConnectionId())
+                .addAllValues(writeValues)
+                .build();
+
+        Bools bools = this.rdaBlockingStub.writeValues(requestWrite);
+        return bools.getResultList();
+    }
+
+    private void validateGrpcConnection() throws RemoteException {
+        if(Objects.isNull(this.connection)){
+            throw new RemoteException("Conexão nula.");
+        }
+    }
+
+    private TagItem nodeToTagItem(Node node){
+        TagItem tagItem = new TagItem();
+        tagItem.setName(node.getItem());
+        tagItem.setIdStr(node.getFullName());
+        tagItem.setHasChildren(!node.getIsLeaf());
+        return tagItem;
+    }
+
+    private ProcessData buildProcessData(SingleValue singleValue){
+        Data data = singleValue.getValue();
+        Quality quality = new Quality((short) data.getQualityValue());
+        return new ProcessData(new Date(), new GenericData(data.getValue()), quality);
+    }
+
+    private Map<TagItem, ProcessData> listToMapProcessData(Values values){
+        Map<TagItem, ProcessData> processDataMap = new HashMap<>();
+
+        values.getValueList().forEach(singleValue -> {
+            TagItem tagItem = new TagItem();
+            tagItem.setIdStr(singleValue.getItemId());
+            tagItem.setName(singleValue.getItemId());
+
+            processDataMap.put(tagItem, this.buildProcessData(singleValue));
+        });
+
+        return processDataMap;
+    }
+
+    private HashMap<TagItem, ProcessData> getReadItem(SingleValue singleValue){
+        TagItem tagItem = new TagItem();
+        tagItem.setIdStr(singleValue.getItemId());
+        tagItem.setName(singleValue.getItemId());
+
+        return new HashMap<TagItem, ProcessData>(){{
+            put(tagItem, buildProcessData(singleValue));
+        }};
+
+    }
+}

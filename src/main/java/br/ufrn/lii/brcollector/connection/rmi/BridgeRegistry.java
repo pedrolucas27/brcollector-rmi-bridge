@@ -1,16 +1,19 @@
-package br.edu.ufrn.rmi;
+package br.ufrn.lii.brcollector.connection.rmi;
+
+import br.edu.ufrn.bridge.RequestBridgeImpl;
 
 import java.rmi.AlreadyBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 
-public class MainRegistry {
+public class BridgeRegistry {
 
     public static void main(String[] args) {
         try {
+
             Registry registry = LocateRegistry.createRegistry(1098);
-            registry.bind("CollectorClient", new CollectorClientImpl());
+            registry.bind("bridge", new RequestBridgeImpl());
 
             System.out.println("RMI Server OK.");
         }catch (RemoteException | AlreadyBoundException exception){

@@ -1,7 +1,7 @@
 syntax = "proto3";
 import "google/protobuf/timestamp.proto";
 
-option java_package = "br.edu.ufrn.stubs";
+option java_package = "br.edu.ufrn.grpc";
 
 message Bool {
   bool result = 1;
@@ -186,8 +186,8 @@ service RDA {
   rpc isConnected(RequestConnection) returns (Bool);
   rpc browseNode(RequestNode) returns (Nodes);
   rpc createGroup(RequestGroup) returns (Group);
-  rpc existsGroup(RequestGroupName) returns (Bool);
-  rpc startStream(RequestGroupName) returns (stream SingleValue);
+  rpc existsGroup(RequestGroupName) returns (Bool); // não tem na interface do collector
+  rpc startStream(RequestGroupName) returns (stream SingleValue); // não tem na interface do collector
   rpc removeGroup(RequestGroupName) returns (Bool);
   rpc addItems(RequestItem) returns (ItemResponse);
   rpc removeItems(RequestItem) returns (ItemResponse);

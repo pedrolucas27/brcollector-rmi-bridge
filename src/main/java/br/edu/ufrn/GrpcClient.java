@@ -1,8 +1,8 @@
 package br.edu.ufrn;
 
-import br.edu.ufrn.stubs.RDAGrpc;
-import br.edu.ufrn.stubs.RDAGrpc.RDABlockingStub;
-import br.edu.ufrn.stubs.Rda.*;
+import br.edu.ufrn.grpc.RDAGrpc;
+import br.edu.ufrn.grpc.RDAGrpc.RDABlockingStub;
+import br.edu.ufrn.grpc.Rda.*;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 
@@ -25,6 +25,7 @@ public class GrpcClient {
                 .build();
         Connection connection = rdaBlockingStub.connect(requestServer);
 
+
         RequestGroup requestGroup = RequestGroup.newBuilder()
                 .setGroupName("root")
                 .setConnectionId(connection.getConnectionId())
@@ -38,9 +39,7 @@ public class GrpcClient {
                 .setGroupName("root")
                 .addItemId("Random.Int4")
                 .build();
-        ItemResponse itemResponse = rdaBlockingStub.addItems(requestItem);
-
-        System.out.println(itemResponse);
+        rdaBlockingStub.addItems(requestItem);
 
         RequestGroupName requestGroupName = RequestGroupName.newBuilder()
                 .setConnectionId(connection.getConnectionId())
@@ -50,14 +49,13 @@ public class GrpcClient {
         long inicio = System.currentTimeMillis();
         try {
             Iterator<SingleValue> streams = rdaBlockingStub.startStream(requestGroupName);
-            streams.forEachRemaining(singleValue -> System.out.println(singleValue.getValue().getValue()));
+            streams.forEachRemaining(singleValue -> System.out.println(singleValue.getValue()));
         }catch (Exception ex){
-            System.err.println(ex.getCause());
-            //ex.printStackTrace();
+            ex.printStackTrace();
         }
         long fim = System.currentTimeMillis();
 
-        System.out.println("Duração: "+ (fim - inicio) + "ms");
+        System.out.println("Duração: "+ (fim - inicio) +" ms");
 
 
     }
