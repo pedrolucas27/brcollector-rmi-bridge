@@ -1,4 +1,4 @@
-package br.edu.ufrn.bridge;
+package br.ufrn.lii.bridge;
 
 import br.ufrn.lii.brcollector.connection.rmi.*;
 

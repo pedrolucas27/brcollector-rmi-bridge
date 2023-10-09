@@ -1,4 +1,4 @@
-package br.edu.ufrn.grpc;
+package br.ufrn.lii.grpc;
 
 import static io.grpc.MethodDescriptor.generateFullMethodName;
 import static io.grpc.stub.ClientCalls.asyncBidiStreamingCall;
@@ -27,29 +27,29 @@ public final class RDAGrpc {
   public static final String SERVICE_NAME = "RDA";
 
   // Static method descriptors that strictly reflect the proto.
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestHost,
-      br.edu.ufrn.grpc.Rda.Servers> getListServersMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestHost,
+      br.ufrn.lii.grpc.Rda.Servers> getListServersMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "listServers",
-      requestType = br.edu.ufrn.grpc.Rda.RequestHost.class,
-      responseType = br.edu.ufrn.grpc.Rda.Servers.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestHost.class,
+      responseType = br.ufrn.lii.grpc.Rda.Servers.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestHost,
-      br.edu.ufrn.grpc.Rda.Servers> getListServersMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestHost, br.edu.ufrn.grpc.Rda.Servers> getListServersMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestHost,
+      br.ufrn.lii.grpc.Rda.Servers> getListServersMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestHost, br.ufrn.lii.grpc.Rda.Servers> getListServersMethod;
     if ((getListServersMethod = RDAGrpc.getListServersMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getListServersMethod = RDAGrpc.getListServersMethod) == null) {
           RDAGrpc.getListServersMethod = getListServersMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestHost, br.edu.ufrn.grpc.Rda.Servers>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestHost, br.ufrn.lii.grpc.Rda.Servers>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "listServers"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestHost.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestHost.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Servers.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Servers.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("listServers"))
               .build();
         }
@@ -58,29 +58,29 @@ public final class RDAGrpc {
     return getListServersMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestServer,
-      br.edu.ufrn.grpc.Rda.Connection> getConnectMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestServer,
+      br.ufrn.lii.grpc.Rda.Connection> getConnectMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "connect",
-      requestType = br.edu.ufrn.grpc.Rda.RequestServer.class,
-      responseType = br.edu.ufrn.grpc.Rda.Connection.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestServer.class,
+      responseType = br.ufrn.lii.grpc.Rda.Connection.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestServer,
-      br.edu.ufrn.grpc.Rda.Connection> getConnectMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestServer, br.edu.ufrn.grpc.Rda.Connection> getConnectMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestServer,
+      br.ufrn.lii.grpc.Rda.Connection> getConnectMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestServer, br.ufrn.lii.grpc.Rda.Connection> getConnectMethod;
     if ((getConnectMethod = RDAGrpc.getConnectMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getConnectMethod = RDAGrpc.getConnectMethod) == null) {
           RDAGrpc.getConnectMethod = getConnectMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestServer, br.edu.ufrn.grpc.Rda.Connection>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestServer, br.ufrn.lii.grpc.Rda.Connection>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "connect"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestServer.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestServer.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Connection.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Connection.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("connect"))
               .build();
         }
@@ -89,29 +89,29 @@ public final class RDAGrpc {
     return getConnectMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestConnection,
-      br.edu.ufrn.grpc.Rda.Bool> getIsConnectedMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestConnection,
+      br.ufrn.lii.grpc.Rda.Bool> getIsConnectedMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "isConnected",
-      requestType = br.edu.ufrn.grpc.Rda.RequestConnection.class,
-      responseType = br.edu.ufrn.grpc.Rda.Bool.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestConnection.class,
+      responseType = br.ufrn.lii.grpc.Rda.Bool.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestConnection,
-      br.edu.ufrn.grpc.Rda.Bool> getIsConnectedMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestConnection, br.edu.ufrn.grpc.Rda.Bool> getIsConnectedMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestConnection,
+      br.ufrn.lii.grpc.Rda.Bool> getIsConnectedMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestConnection, br.ufrn.lii.grpc.Rda.Bool> getIsConnectedMethod;
     if ((getIsConnectedMethod = RDAGrpc.getIsConnectedMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getIsConnectedMethod = RDAGrpc.getIsConnectedMethod) == null) {
           RDAGrpc.getIsConnectedMethod = getIsConnectedMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestConnection, br.edu.ufrn.grpc.Rda.Bool>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestConnection, br.ufrn.lii.grpc.Rda.Bool>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "isConnected"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestConnection.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestConnection.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Bool.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Bool.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("isConnected"))
               .build();
         }
@@ -120,29 +120,29 @@ public final class RDAGrpc {
     return getIsConnectedMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestNode,
-      br.edu.ufrn.grpc.Rda.Nodes> getBrowseNodeMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestNode,
+      br.ufrn.lii.grpc.Rda.Nodes> getBrowseNodeMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "browseNode",
-      requestType = br.edu.ufrn.grpc.Rda.RequestNode.class,
-      responseType = br.edu.ufrn.grpc.Rda.Nodes.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestNode.class,
+      responseType = br.ufrn.lii.grpc.Rda.Nodes.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestNode,
-      br.edu.ufrn.grpc.Rda.Nodes> getBrowseNodeMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestNode, br.edu.ufrn.grpc.Rda.Nodes> getBrowseNodeMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestNode,
+      br.ufrn.lii.grpc.Rda.Nodes> getBrowseNodeMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestNode, br.ufrn.lii.grpc.Rda.Nodes> getBrowseNodeMethod;
     if ((getBrowseNodeMethod = RDAGrpc.getBrowseNodeMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getBrowseNodeMethod = RDAGrpc.getBrowseNodeMethod) == null) {
           RDAGrpc.getBrowseNodeMethod = getBrowseNodeMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestNode, br.edu.ufrn.grpc.Rda.Nodes>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestNode, br.ufrn.lii.grpc.Rda.Nodes>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "browseNode"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestNode.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestNode.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Nodes.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Nodes.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("browseNode"))
               .build();
         }
@@ -151,29 +151,29 @@ public final class RDAGrpc {
     return getBrowseNodeMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroup,
-      br.edu.ufrn.grpc.Rda.Group> getCreateGroupMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroup,
+      br.ufrn.lii.grpc.Rda.Group> getCreateGroupMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "createGroup",
-      requestType = br.edu.ufrn.grpc.Rda.RequestGroup.class,
-      responseType = br.edu.ufrn.grpc.Rda.Group.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestGroup.class,
+      responseType = br.ufrn.lii.grpc.Rda.Group.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroup,
-      br.edu.ufrn.grpc.Rda.Group> getCreateGroupMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroup, br.edu.ufrn.grpc.Rda.Group> getCreateGroupMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroup,
+      br.ufrn.lii.grpc.Rda.Group> getCreateGroupMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroup, br.ufrn.lii.grpc.Rda.Group> getCreateGroupMethod;
     if ((getCreateGroupMethod = RDAGrpc.getCreateGroupMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getCreateGroupMethod = RDAGrpc.getCreateGroupMethod) == null) {
           RDAGrpc.getCreateGroupMethod = getCreateGroupMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestGroup, br.edu.ufrn.grpc.Rda.Group>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestGroup, br.ufrn.lii.grpc.Rda.Group>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "createGroup"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestGroup.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestGroup.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Group.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Group.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("createGroup"))
               .build();
         }
@@ -182,29 +182,29 @@ public final class RDAGrpc {
     return getCreateGroupMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName,
-      br.edu.ufrn.grpc.Rda.Bool> getExistsGroupMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName,
+      br.ufrn.lii.grpc.Rda.Bool> getExistsGroupMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "existsGroup",
-      requestType = br.edu.ufrn.grpc.Rda.RequestGroupName.class,
-      responseType = br.edu.ufrn.grpc.Rda.Bool.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestGroupName.class,
+      responseType = br.ufrn.lii.grpc.Rda.Bool.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName,
-      br.edu.ufrn.grpc.Rda.Bool> getExistsGroupMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName, br.edu.ufrn.grpc.Rda.Bool> getExistsGroupMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName,
+      br.ufrn.lii.grpc.Rda.Bool> getExistsGroupMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName, br.ufrn.lii.grpc.Rda.Bool> getExistsGroupMethod;
     if ((getExistsGroupMethod = RDAGrpc.getExistsGroupMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getExistsGroupMethod = RDAGrpc.getExistsGroupMethod) == null) {
           RDAGrpc.getExistsGroupMethod = getExistsGroupMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestGroupName, br.edu.ufrn.grpc.Rda.Bool>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestGroupName, br.ufrn.lii.grpc.Rda.Bool>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "existsGroup"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestGroupName.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestGroupName.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Bool.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Bool.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("existsGroup"))
               .build();
         }
@@ -213,29 +213,29 @@ public final class RDAGrpc {
     return getExistsGroupMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName,
-      br.edu.ufrn.grpc.Rda.SingleValue> getStartStreamMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName,
+      br.ufrn.lii.grpc.Rda.SingleValue> getStartStreamMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "startStream",
-      requestType = br.edu.ufrn.grpc.Rda.RequestGroupName.class,
-      responseType = br.edu.ufrn.grpc.Rda.SingleValue.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestGroupName.class,
+      responseType = br.ufrn.lii.grpc.Rda.SingleValue.class,
       methodType = io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName,
-      br.edu.ufrn.grpc.Rda.SingleValue> getStartStreamMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName, br.edu.ufrn.grpc.Rda.SingleValue> getStartStreamMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName,
+      br.ufrn.lii.grpc.Rda.SingleValue> getStartStreamMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName, br.ufrn.lii.grpc.Rda.SingleValue> getStartStreamMethod;
     if ((getStartStreamMethod = RDAGrpc.getStartStreamMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getStartStreamMethod = RDAGrpc.getStartStreamMethod) == null) {
           RDAGrpc.getStartStreamMethod = getStartStreamMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestGroupName, br.edu.ufrn.grpc.Rda.SingleValue>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestGroupName, br.ufrn.lii.grpc.Rda.SingleValue>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "startStream"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestGroupName.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestGroupName.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.SingleValue.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.SingleValue.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("startStream"))
               .build();
         }
@@ -244,29 +244,29 @@ public final class RDAGrpc {
     return getStartStreamMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName,
-      br.edu.ufrn.grpc.Rda.Bool> getRemoveGroupMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName,
+      br.ufrn.lii.grpc.Rda.Bool> getRemoveGroupMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "removeGroup",
-      requestType = br.edu.ufrn.grpc.Rda.RequestGroupName.class,
-      responseType = br.edu.ufrn.grpc.Rda.Bool.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestGroupName.class,
+      responseType = br.ufrn.lii.grpc.Rda.Bool.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName,
-      br.edu.ufrn.grpc.Rda.Bool> getRemoveGroupMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName, br.edu.ufrn.grpc.Rda.Bool> getRemoveGroupMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName,
+      br.ufrn.lii.grpc.Rda.Bool> getRemoveGroupMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName, br.ufrn.lii.grpc.Rda.Bool> getRemoveGroupMethod;
     if ((getRemoveGroupMethod = RDAGrpc.getRemoveGroupMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getRemoveGroupMethod = RDAGrpc.getRemoveGroupMethod) == null) {
           RDAGrpc.getRemoveGroupMethod = getRemoveGroupMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestGroupName, br.edu.ufrn.grpc.Rda.Bool>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestGroupName, br.ufrn.lii.grpc.Rda.Bool>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "removeGroup"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestGroupName.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestGroupName.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Bool.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Bool.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("removeGroup"))
               .build();
         }
@@ -275,29 +275,29 @@ public final class RDAGrpc {
     return getRemoveGroupMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItem,
-      br.edu.ufrn.grpc.Rda.ItemResponse> getAddItemsMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItem,
+      br.ufrn.lii.grpc.Rda.ItemResponse> getAddItemsMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "addItems",
-      requestType = br.edu.ufrn.grpc.Rda.RequestItem.class,
-      responseType = br.edu.ufrn.grpc.Rda.ItemResponse.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestItem.class,
+      responseType = br.ufrn.lii.grpc.Rda.ItemResponse.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItem,
-      br.edu.ufrn.grpc.Rda.ItemResponse> getAddItemsMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItem, br.edu.ufrn.grpc.Rda.ItemResponse> getAddItemsMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItem,
+      br.ufrn.lii.grpc.Rda.ItemResponse> getAddItemsMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItem, br.ufrn.lii.grpc.Rda.ItemResponse> getAddItemsMethod;
     if ((getAddItemsMethod = RDAGrpc.getAddItemsMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getAddItemsMethod = RDAGrpc.getAddItemsMethod) == null) {
           RDAGrpc.getAddItemsMethod = getAddItemsMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestItem, br.edu.ufrn.grpc.Rda.ItemResponse>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestItem, br.ufrn.lii.grpc.Rda.ItemResponse>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "addItems"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestItem.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestItem.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.ItemResponse.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.ItemResponse.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("addItems"))
               .build();
         }
@@ -306,29 +306,29 @@ public final class RDAGrpc {
     return getAddItemsMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItem,
-      br.edu.ufrn.grpc.Rda.ItemResponse> getRemoveItemsMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItem,
+      br.ufrn.lii.grpc.Rda.ItemResponse> getRemoveItemsMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "removeItems",
-      requestType = br.edu.ufrn.grpc.Rda.RequestItem.class,
-      responseType = br.edu.ufrn.grpc.Rda.ItemResponse.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestItem.class,
+      responseType = br.ufrn.lii.grpc.Rda.ItemResponse.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItem,
-      br.edu.ufrn.grpc.Rda.ItemResponse> getRemoveItemsMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItem, br.edu.ufrn.grpc.Rda.ItemResponse> getRemoveItemsMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItem,
+      br.ufrn.lii.grpc.Rda.ItemResponse> getRemoveItemsMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItem, br.ufrn.lii.grpc.Rda.ItemResponse> getRemoveItemsMethod;
     if ((getRemoveItemsMethod = RDAGrpc.getRemoveItemsMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getRemoveItemsMethod = RDAGrpc.getRemoveItemsMethod) == null) {
           RDAGrpc.getRemoveItemsMethod = getRemoveItemsMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestItem, br.edu.ufrn.grpc.Rda.ItemResponse>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestItem, br.ufrn.lii.grpc.Rda.ItemResponse>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "removeItems"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestItem.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestItem.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.ItemResponse.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.ItemResponse.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("removeItems"))
               .build();
         }
@@ -337,29 +337,29 @@ public final class RDAGrpc {
     return getRemoveItemsMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItemId,
-      br.edu.ufrn.grpc.Rda.SingleValue> getReadCurrentValueMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItemId,
+      br.ufrn.lii.grpc.Rda.SingleValue> getReadCurrentValueMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "readCurrentValue",
-      requestType = br.edu.ufrn.grpc.Rda.RequestItemId.class,
-      responseType = br.edu.ufrn.grpc.Rda.SingleValue.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestItemId.class,
+      responseType = br.ufrn.lii.grpc.Rda.SingleValue.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItemId,
-      br.edu.ufrn.grpc.Rda.SingleValue> getReadCurrentValueMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItemId, br.edu.ufrn.grpc.Rda.SingleValue> getReadCurrentValueMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItemId,
+      br.ufrn.lii.grpc.Rda.SingleValue> getReadCurrentValueMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItemId, br.ufrn.lii.grpc.Rda.SingleValue> getReadCurrentValueMethod;
     if ((getReadCurrentValueMethod = RDAGrpc.getReadCurrentValueMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getReadCurrentValueMethod = RDAGrpc.getReadCurrentValueMethod) == null) {
           RDAGrpc.getReadCurrentValueMethod = getReadCurrentValueMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestItemId, br.edu.ufrn.grpc.Rda.SingleValue>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestItemId, br.ufrn.lii.grpc.Rda.SingleValue>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "readCurrentValue"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestItemId.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestItemId.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.SingleValue.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.SingleValue.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("readCurrentValue"))
               .build();
         }
@@ -368,29 +368,29 @@ public final class RDAGrpc {
     return getReadCurrentValueMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName,
-      br.edu.ufrn.grpc.Rda.Values> getReadCurrentValuesMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName,
+      br.ufrn.lii.grpc.Rda.Values> getReadCurrentValuesMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "readCurrentValues",
-      requestType = br.edu.ufrn.grpc.Rda.RequestGroupName.class,
-      responseType = br.edu.ufrn.grpc.Rda.Values.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestGroupName.class,
+      responseType = br.ufrn.lii.grpc.Rda.Values.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName,
-      br.edu.ufrn.grpc.Rda.Values> getReadCurrentValuesMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestGroupName, br.edu.ufrn.grpc.Rda.Values> getReadCurrentValuesMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName,
+      br.ufrn.lii.grpc.Rda.Values> getReadCurrentValuesMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestGroupName, br.ufrn.lii.grpc.Rda.Values> getReadCurrentValuesMethod;
     if ((getReadCurrentValuesMethod = RDAGrpc.getReadCurrentValuesMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getReadCurrentValuesMethod = RDAGrpc.getReadCurrentValuesMethod) == null) {
           RDAGrpc.getReadCurrentValuesMethod = getReadCurrentValuesMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestGroupName, br.edu.ufrn.grpc.Rda.Values>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestGroupName, br.ufrn.lii.grpc.Rda.Values>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "readCurrentValues"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestGroupName.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestGroupName.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Values.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Values.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("readCurrentValues"))
               .build();
         }
@@ -399,29 +399,29 @@ public final class RDAGrpc {
     return getReadCurrentValuesMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestWrite,
-      br.edu.ufrn.grpc.Rda.Bools> getWriteValuesMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestWrite,
+      br.ufrn.lii.grpc.Rda.Bools> getWriteValuesMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "writeValues",
-      requestType = br.edu.ufrn.grpc.Rda.RequestWrite.class,
-      responseType = br.edu.ufrn.grpc.Rda.Bools.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestWrite.class,
+      responseType = br.ufrn.lii.grpc.Rda.Bools.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestWrite,
-      br.edu.ufrn.grpc.Rda.Bools> getWriteValuesMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestWrite, br.edu.ufrn.grpc.Rda.Bools> getWriteValuesMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestWrite,
+      br.ufrn.lii.grpc.Rda.Bools> getWriteValuesMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestWrite, br.ufrn.lii.grpc.Rda.Bools> getWriteValuesMethod;
     if ((getWriteValuesMethod = RDAGrpc.getWriteValuesMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getWriteValuesMethod = RDAGrpc.getWriteValuesMethod) == null) {
           RDAGrpc.getWriteValuesMethod = getWriteValuesMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestWrite, br.edu.ufrn.grpc.Rda.Bools>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestWrite, br.ufrn.lii.grpc.Rda.Bools>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "writeValues"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestWrite.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestWrite.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Bools.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Bools.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("writeValues"))
               .build();
         }
@@ -430,29 +430,29 @@ public final class RDAGrpc {
     return getWriteValuesMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItemId,
-      br.edu.ufrn.grpc.Rda.ItemProperties> getGetItemPropertiesMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItemId,
+      br.ufrn.lii.grpc.Rda.ItemProperties> getGetItemPropertiesMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "getItemProperties",
-      requestType = br.edu.ufrn.grpc.Rda.RequestItemId.class,
-      responseType = br.edu.ufrn.grpc.Rda.ItemProperties.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestItemId.class,
+      responseType = br.ufrn.lii.grpc.Rda.ItemProperties.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItemId,
-      br.edu.ufrn.grpc.Rda.ItemProperties> getGetItemPropertiesMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestItemId, br.edu.ufrn.grpc.Rda.ItemProperties> getGetItemPropertiesMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItemId,
+      br.ufrn.lii.grpc.Rda.ItemProperties> getGetItemPropertiesMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestItemId, br.ufrn.lii.grpc.Rda.ItemProperties> getGetItemPropertiesMethod;
     if ((getGetItemPropertiesMethod = RDAGrpc.getGetItemPropertiesMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getGetItemPropertiesMethod = RDAGrpc.getGetItemPropertiesMethod) == null) {
           RDAGrpc.getGetItemPropertiesMethod = getGetItemPropertiesMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestItemId, br.edu.ufrn.grpc.Rda.ItemProperties>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestItemId, br.ufrn.lii.grpc.Rda.ItemProperties>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "getItemProperties"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestItemId.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestItemId.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.ItemProperties.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.ItemProperties.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("getItemProperties"))
               .build();
         }
@@ -461,29 +461,29 @@ public final class RDAGrpc {
     return getGetItemPropertiesMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestConnection,
-      br.edu.ufrn.grpc.Rda.Bool> getDisconnectMethod;
+  private static volatile io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestConnection,
+      br.ufrn.lii.grpc.Rda.Bool> getDisconnectMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "disconnect",
-      requestType = br.edu.ufrn.grpc.Rda.RequestConnection.class,
-      responseType = br.edu.ufrn.grpc.Rda.Bool.class,
+      requestType = br.ufrn.lii.grpc.Rda.RequestConnection.class,
+      responseType = br.ufrn.lii.grpc.Rda.Bool.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestConnection,
-      br.edu.ufrn.grpc.Rda.Bool> getDisconnectMethod() {
-    io.grpc.MethodDescriptor<br.edu.ufrn.grpc.Rda.RequestConnection, br.edu.ufrn.grpc.Rda.Bool> getDisconnectMethod;
+  public static io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestConnection,
+      br.ufrn.lii.grpc.Rda.Bool> getDisconnectMethod() {
+    io.grpc.MethodDescriptor<br.ufrn.lii.grpc.Rda.RequestConnection, br.ufrn.lii.grpc.Rda.Bool> getDisconnectMethod;
     if ((getDisconnectMethod = RDAGrpc.getDisconnectMethod) == null) {
       synchronized (RDAGrpc.class) {
         if ((getDisconnectMethod = RDAGrpc.getDisconnectMethod) == null) {
           RDAGrpc.getDisconnectMethod = getDisconnectMethod =
-              io.grpc.MethodDescriptor.<br.edu.ufrn.grpc.Rda.RequestConnection, br.edu.ufrn.grpc.Rda.Bool>newBuilder()
+              io.grpc.MethodDescriptor.<br.ufrn.lii.grpc.Rda.RequestConnection, br.ufrn.lii.grpc.Rda.Bool>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "disconnect"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.RequestConnection.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.RequestConnection.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  br.edu.ufrn.grpc.Rda.Bool.getDefaultInstance()))
+                  br.ufrn.lii.grpc.Rda.Bool.getDefaultInstance()))
               .setSchemaDescriptor(new RDAMethodDescriptorSupplier("disconnect"))
               .build();
         }
@@ -542,36 +542,36 @@ public final class RDAGrpc {
 
     /**
      */
-    public void listServers(br.edu.ufrn.grpc.Rda.RequestHost request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Servers> responseObserver) {
+    public void listServers(br.ufrn.lii.grpc.Rda.RequestHost request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Servers> responseObserver) {
       asyncUnimplementedUnaryCall(getListServersMethod(), responseObserver);
     }
 
     /**
      */
-    public void connect(br.edu.ufrn.grpc.Rda.RequestServer request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Connection> responseObserver) {
+    public void connect(br.ufrn.lii.grpc.Rda.RequestServer request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Connection> responseObserver) {
       asyncUnimplementedUnaryCall(getConnectMethod(), responseObserver);
     }
 
     /**
      */
-    public void isConnected(br.edu.ufrn.grpc.Rda.RequestConnection request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
+    public void isConnected(br.ufrn.lii.grpc.Rda.RequestConnection request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool> responseObserver) {
       asyncUnimplementedUnaryCall(getIsConnectedMethod(), responseObserver);
     }
 
     /**
      */
-    public void browseNode(br.edu.ufrn.grpc.Rda.RequestNode request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Nodes> responseObserver) {
+    public void browseNode(br.ufrn.lii.grpc.Rda.RequestNode request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Nodes> responseObserver) {
       asyncUnimplementedUnaryCall(getBrowseNodeMethod(), responseObserver);
     }
 
     /**
      */
-    public void createGroup(br.edu.ufrn.grpc.Rda.RequestGroup request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Group> responseObserver) {
+    public void createGroup(br.ufrn.lii.grpc.Rda.RequestGroup request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Group> responseObserver) {
       asyncUnimplementedUnaryCall(getCreateGroupMethod(), responseObserver);
     }
 
@@ -580,8 +580,8 @@ public final class RDAGrpc {
      * não tem na interface do collector
      * </pre>
      */
-    public void existsGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
+    public void existsGroup(br.ufrn.lii.grpc.Rda.RequestGroupName request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool> responseObserver) {
       asyncUnimplementedUnaryCall(getExistsGroupMethod(), responseObserver);
     }
 
@@ -590,64 +590,64 @@ public final class RDAGrpc {
      * não tem na interface do collector
      * </pre>
      */
-    public void startStream(br.edu.ufrn.grpc.Rda.RequestGroupName request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.SingleValue> responseObserver) {
+    public void startStream(br.ufrn.lii.grpc.Rda.RequestGroupName request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.SingleValue> responseObserver) {
       asyncUnimplementedUnaryCall(getStartStreamMethod(), responseObserver);
     }
 
     /**
      */
-    public void removeGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
+    public void removeGroup(br.ufrn.lii.grpc.Rda.RequestGroupName request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool> responseObserver) {
       asyncUnimplementedUnaryCall(getRemoveGroupMethod(), responseObserver);
     }
 
     /**
      */
-    public void addItems(br.edu.ufrn.grpc.Rda.RequestItem request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemResponse> responseObserver) {
+    public void addItems(br.ufrn.lii.grpc.Rda.RequestItem request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemResponse> responseObserver) {
       asyncUnimplementedUnaryCall(getAddItemsMethod(), responseObserver);
     }
 
     /**
      */
-    public void removeItems(br.edu.ufrn.grpc.Rda.RequestItem request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemResponse> responseObserver) {
+    public void removeItems(br.ufrn.lii.grpc.Rda.RequestItem request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemResponse> responseObserver) {
       asyncUnimplementedUnaryCall(getRemoveItemsMethod(), responseObserver);
     }
 
     /**
      */
-    public void readCurrentValue(br.edu.ufrn.grpc.Rda.RequestItemId request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.SingleValue> responseObserver) {
+    public void readCurrentValue(br.ufrn.lii.grpc.Rda.RequestItemId request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.SingleValue> responseObserver) {
       asyncUnimplementedUnaryCall(getReadCurrentValueMethod(), responseObserver);
     }
 
     /**
      */
-    public void readCurrentValues(br.edu.ufrn.grpc.Rda.RequestGroupName request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Values> responseObserver) {
+    public void readCurrentValues(br.ufrn.lii.grpc.Rda.RequestGroupName request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Values> responseObserver) {
       asyncUnimplementedUnaryCall(getReadCurrentValuesMethod(), responseObserver);
     }
 
     /**
      */
-    public void writeValues(br.edu.ufrn.grpc.Rda.RequestWrite request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bools> responseObserver) {
+    public void writeValues(br.ufrn.lii.grpc.Rda.RequestWrite request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bools> responseObserver) {
       asyncUnimplementedUnaryCall(getWriteValuesMethod(), responseObserver);
     }
 
     /**
      */
-    public void getItemProperties(br.edu.ufrn.grpc.Rda.RequestItemId request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemProperties> responseObserver) {
+    public void getItemProperties(br.ufrn.lii.grpc.Rda.RequestItemId request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemProperties> responseObserver) {
       asyncUnimplementedUnaryCall(getGetItemPropertiesMethod(), responseObserver);
     }
 
     /**
      */
-    public void disconnect(br.edu.ufrn.grpc.Rda.RequestConnection request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
+    public void disconnect(br.ufrn.lii.grpc.Rda.RequestConnection request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool> responseObserver) {
       asyncUnimplementedUnaryCall(getDisconnectMethod(), responseObserver);
     }
 
@@ -657,106 +657,106 @@ public final class RDAGrpc {
             getListServersMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestHost,
-                br.edu.ufrn.grpc.Rda.Servers>(
+                br.ufrn.lii.grpc.Rda.RequestHost,
+                br.ufrn.lii.grpc.Rda.Servers>(
                   this, METHODID_LIST_SERVERS)))
           .addMethod(
             getConnectMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestServer,
-                br.edu.ufrn.grpc.Rda.Connection>(
+                br.ufrn.lii.grpc.Rda.RequestServer,
+                br.ufrn.lii.grpc.Rda.Connection>(
                   this, METHODID_CONNECT)))
           .addMethod(
             getIsConnectedMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestConnection,
-                br.edu.ufrn.grpc.Rda.Bool>(
+                br.ufrn.lii.grpc.Rda.RequestConnection,
+                br.ufrn.lii.grpc.Rda.Bool>(
                   this, METHODID_IS_CONNECTED)))
           .addMethod(
             getBrowseNodeMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestNode,
-                br.edu.ufrn.grpc.Rda.Nodes>(
+                br.ufrn.lii.grpc.Rda.RequestNode,
+                br.ufrn.lii.grpc.Rda.Nodes>(
                   this, METHODID_BROWSE_NODE)))
           .addMethod(
             getCreateGroupMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestGroup,
-                br.edu.ufrn.grpc.Rda.Group>(
+                br.ufrn.lii.grpc.Rda.RequestGroup,
+                br.ufrn.lii.grpc.Rda.Group>(
                   this, METHODID_CREATE_GROUP)))
           .addMethod(
             getExistsGroupMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestGroupName,
-                br.edu.ufrn.grpc.Rda.Bool>(
+                br.ufrn.lii.grpc.Rda.RequestGroupName,
+                br.ufrn.lii.grpc.Rda.Bool>(
                   this, METHODID_EXISTS_GROUP)))
           .addMethod(
             getStartStreamMethod(),
             asyncServerStreamingCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestGroupName,
-                br.edu.ufrn.grpc.Rda.SingleValue>(
+                br.ufrn.lii.grpc.Rda.RequestGroupName,
+                br.ufrn.lii.grpc.Rda.SingleValue>(
                   this, METHODID_START_STREAM)))
           .addMethod(
             getRemoveGroupMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestGroupName,
-                br.edu.ufrn.grpc.Rda.Bool>(
+                br.ufrn.lii.grpc.Rda.RequestGroupName,
+                br.ufrn.lii.grpc.Rda.Bool>(
                   this, METHODID_REMOVE_GROUP)))
           .addMethod(
             getAddItemsMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestItem,
-                br.edu.ufrn.grpc.Rda.ItemResponse>(
+                br.ufrn.lii.grpc.Rda.RequestItem,
+                br.ufrn.lii.grpc.Rda.ItemResponse>(
                   this, METHODID_ADD_ITEMS)))
           .addMethod(
             getRemoveItemsMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestItem,
-                br.edu.ufrn.grpc.Rda.ItemResponse>(
+                br.ufrn.lii.grpc.Rda.RequestItem,
+                br.ufrn.lii.grpc.Rda.ItemResponse>(
                   this, METHODID_REMOVE_ITEMS)))
           .addMethod(
             getReadCurrentValueMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestItemId,
-                br.edu.ufrn.grpc.Rda.SingleValue>(
+                br.ufrn.lii.grpc.Rda.RequestItemId,
+                br.ufrn.lii.grpc.Rda.SingleValue>(
                   this, METHODID_READ_CURRENT_VALUE)))
           .addMethod(
             getReadCurrentValuesMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestGroupName,
-                br.edu.ufrn.grpc.Rda.Values>(
+                br.ufrn.lii.grpc.Rda.RequestGroupName,
+                br.ufrn.lii.grpc.Rda.Values>(
                   this, METHODID_READ_CURRENT_VALUES)))
           .addMethod(
             getWriteValuesMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestWrite,
-                br.edu.ufrn.grpc.Rda.Bools>(
+                br.ufrn.lii.grpc.Rda.RequestWrite,
+                br.ufrn.lii.grpc.Rda.Bools>(
                   this, METHODID_WRITE_VALUES)))
           .addMethod(
             getGetItemPropertiesMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestItemId,
-                br.edu.ufrn.grpc.Rda.ItemProperties>(
+                br.ufrn.lii.grpc.Rda.RequestItemId,
+                br.ufrn.lii.grpc.Rda.ItemProperties>(
                   this, METHODID_GET_ITEM_PROPERTIES)))
           .addMethod(
             getDisconnectMethod(),
             asyncUnaryCall(
               new MethodHandlers<
-                br.edu.ufrn.grpc.Rda.RequestConnection,
-                br.edu.ufrn.grpc.Rda.Bool>(
+                br.ufrn.lii.grpc.Rda.RequestConnection,
+                br.ufrn.lii.grpc.Rda.Bool>(
                   this, METHODID_DISCONNECT)))
           .build();
     }
@@ -778,40 +778,40 @@ public final class RDAGrpc {
 
     /**
      */
-    public void listServers(br.edu.ufrn.grpc.Rda.RequestHost request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Servers> responseObserver) {
+    public void listServers(br.ufrn.lii.grpc.Rda.RequestHost request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Servers> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getListServersMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void connect(br.edu.ufrn.grpc.Rda.RequestServer request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Connection> responseObserver) {
+    public void connect(br.ufrn.lii.grpc.Rda.RequestServer request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Connection> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getConnectMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void isConnected(br.edu.ufrn.grpc.Rda.RequestConnection request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
+    public void isConnected(br.ufrn.lii.grpc.Rda.RequestConnection request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getIsConnectedMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void browseNode(br.edu.ufrn.grpc.Rda.RequestNode request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Nodes> responseObserver) {
+    public void browseNode(br.ufrn.lii.grpc.Rda.RequestNode request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Nodes> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getBrowseNodeMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void createGroup(br.edu.ufrn.grpc.Rda.RequestGroup request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Group> responseObserver) {
+    public void createGroup(br.ufrn.lii.grpc.Rda.RequestGroup request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Group> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getCreateGroupMethod(), getCallOptions()), request, responseObserver);
     }
@@ -821,8 +821,8 @@ public final class RDAGrpc {
      * não tem na interface do collector
      * </pre>
      */
-    public void existsGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
+    public void existsGroup(br.ufrn.lii.grpc.Rda.RequestGroupName request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getExistsGroupMethod(), getCallOptions()), request, responseObserver);
     }
@@ -832,72 +832,72 @@ public final class RDAGrpc {
      * não tem na interface do collector
      * </pre>
      */
-    public void startStream(br.edu.ufrn.grpc.Rda.RequestGroupName request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.SingleValue> responseObserver) {
+    public void startStream(br.ufrn.lii.grpc.Rda.RequestGroupName request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.SingleValue> responseObserver) {
       asyncServerStreamingCall(
           getChannel().newCall(getStartStreamMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void removeGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
+    public void removeGroup(br.ufrn.lii.grpc.Rda.RequestGroupName request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getRemoveGroupMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void addItems(br.edu.ufrn.grpc.Rda.RequestItem request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemResponse> responseObserver) {
+    public void addItems(br.ufrn.lii.grpc.Rda.RequestItem request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemResponse> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getAddItemsMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void removeItems(br.edu.ufrn.grpc.Rda.RequestItem request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemResponse> responseObserver) {
+    public void removeItems(br.ufrn.lii.grpc.Rda.RequestItem request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemResponse> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getRemoveItemsMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void readCurrentValue(br.edu.ufrn.grpc.Rda.RequestItemId request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.SingleValue> responseObserver) {
+    public void readCurrentValue(br.ufrn.lii.grpc.Rda.RequestItemId request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.SingleValue> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getReadCurrentValueMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void readCurrentValues(br.edu.ufrn.grpc.Rda.RequestGroupName request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Values> responseObserver) {
+    public void readCurrentValues(br.ufrn.lii.grpc.Rda.RequestGroupName request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Values> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getReadCurrentValuesMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void writeValues(br.edu.ufrn.grpc.Rda.RequestWrite request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bools> responseObserver) {
+    public void writeValues(br.ufrn.lii.grpc.Rda.RequestWrite request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bools> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getWriteValuesMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void getItemProperties(br.edu.ufrn.grpc.Rda.RequestItemId request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemProperties> responseObserver) {
+    public void getItemProperties(br.ufrn.lii.grpc.Rda.RequestItemId request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemProperties> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getGetItemPropertiesMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
      */
-    public void disconnect(br.edu.ufrn.grpc.Rda.RequestConnection request,
-        io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
+    public void disconnect(br.ufrn.lii.grpc.Rda.RequestConnection request,
+        io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool> responseObserver) {
       asyncUnaryCall(
           getChannel().newCall(getDisconnectMethod(), getCallOptions()), request, responseObserver);
     }
@@ -919,35 +919,35 @@ public final class RDAGrpc {
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Servers listServers(br.edu.ufrn.grpc.Rda.RequestHost request) {
+    public br.ufrn.lii.grpc.Rda.Servers listServers(br.ufrn.lii.grpc.Rda.RequestHost request) {
       return blockingUnaryCall(
           getChannel(), getListServersMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Connection connect(br.edu.ufrn.grpc.Rda.RequestServer request) {
+    public br.ufrn.lii.grpc.Rda.Connection connect(br.ufrn.lii.grpc.Rda.RequestServer request) {
       return blockingUnaryCall(
           getChannel(), getConnectMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Bool isConnected(br.edu.ufrn.grpc.Rda.RequestConnection request) {
+    public br.ufrn.lii.grpc.Rda.Bool isConnected(br.ufrn.lii.grpc.Rda.RequestConnection request) {
       return blockingUnaryCall(
           getChannel(), getIsConnectedMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Nodes browseNode(br.edu.ufrn.grpc.Rda.RequestNode request) {
+    public br.ufrn.lii.grpc.Rda.Nodes browseNode(br.ufrn.lii.grpc.Rda.RequestNode request) {
       return blockingUnaryCall(
           getChannel(), getBrowseNodeMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Group createGroup(br.edu.ufrn.grpc.Rda.RequestGroup request) {
+    public br.ufrn.lii.grpc.Rda.Group createGroup(br.ufrn.lii.grpc.Rda.RequestGroup request) {
       return blockingUnaryCall(
           getChannel(), getCreateGroupMethod(), getCallOptions(), request);
     }
@@ -957,7 +957,7 @@ public final class RDAGrpc {
      * não tem na interface do collector
      * </pre>
      */
-    public br.edu.ufrn.grpc.Rda.Bool existsGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request) {
+    public br.ufrn.lii.grpc.Rda.Bool existsGroup(br.ufrn.lii.grpc.Rda.RequestGroupName request) {
       return blockingUnaryCall(
           getChannel(), getExistsGroupMethod(), getCallOptions(), request);
     }
@@ -967,64 +967,64 @@ public final class RDAGrpc {
      * não tem na interface do collector
      * </pre>
      */
-    public java.util.Iterator<br.edu.ufrn.grpc.Rda.SingleValue> startStream(
-        br.edu.ufrn.grpc.Rda.RequestGroupName request) {
+    public java.util.Iterator<br.ufrn.lii.grpc.Rda.SingleValue> startStream(
+        br.ufrn.lii.grpc.Rda.RequestGroupName request) {
       return blockingServerStreamingCall(
           getChannel(), getStartStreamMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Bool removeGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request) {
+    public br.ufrn.lii.grpc.Rda.Bool removeGroup(br.ufrn.lii.grpc.Rda.RequestGroupName request) {
       return blockingUnaryCall(
           getChannel(), getRemoveGroupMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.ItemResponse addItems(br.edu.ufrn.grpc.Rda.RequestItem request) {
+    public br.ufrn.lii.grpc.Rda.ItemResponse addItems(br.ufrn.lii.grpc.Rda.RequestItem request) {
       return blockingUnaryCall(
           getChannel(), getAddItemsMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.ItemResponse removeItems(br.edu.ufrn.grpc.Rda.RequestItem request) {
+    public br.ufrn.lii.grpc.Rda.ItemResponse removeItems(br.ufrn.lii.grpc.Rda.RequestItem request) {
       return blockingUnaryCall(
           getChannel(), getRemoveItemsMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.SingleValue readCurrentValue(br.edu.ufrn.grpc.Rda.RequestItemId request) {
+    public br.ufrn.lii.grpc.Rda.SingleValue readCurrentValue(br.ufrn.lii.grpc.Rda.RequestItemId request) {
       return blockingUnaryCall(
           getChannel(), getReadCurrentValueMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Values readCurrentValues(br.edu.ufrn.grpc.Rda.RequestGroupName request) {
+    public br.ufrn.lii.grpc.Rda.Values readCurrentValues(br.ufrn.lii.grpc.Rda.RequestGroupName request) {
       return blockingUnaryCall(
           getChannel(), getReadCurrentValuesMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Bools writeValues(br.edu.ufrn.grpc.Rda.RequestWrite request) {
+    public br.ufrn.lii.grpc.Rda.Bools writeValues(br.ufrn.lii.grpc.Rda.RequestWrite request) {
       return blockingUnaryCall(
           getChannel(), getWriteValuesMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.ItemProperties getItemProperties(br.edu.ufrn.grpc.Rda.RequestItemId request) {
+    public br.ufrn.lii.grpc.Rda.ItemProperties getItemProperties(br.ufrn.lii.grpc.Rda.RequestItemId request) {
       return blockingUnaryCall(
           getChannel(), getGetItemPropertiesMethod(), getCallOptions(), request);
     }
 
     /**
      */
-    public br.edu.ufrn.grpc.Rda.Bool disconnect(br.edu.ufrn.grpc.Rda.RequestConnection request) {
+    public br.ufrn.lii.grpc.Rda.Bool disconnect(br.ufrn.lii.grpc.Rda.RequestConnection request) {
       return blockingUnaryCall(
           getChannel(), getDisconnectMethod(), getCallOptions(), request);
     }
@@ -1046,40 +1046,40 @@ public final class RDAGrpc {
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Servers> listServers(
-        br.edu.ufrn.grpc.Rda.RequestHost request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Servers> listServers(
+        br.ufrn.lii.grpc.Rda.RequestHost request) {
       return futureUnaryCall(
           getChannel().newCall(getListServersMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Connection> connect(
-        br.edu.ufrn.grpc.Rda.RequestServer request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Connection> connect(
+        br.ufrn.lii.grpc.Rda.RequestServer request) {
       return futureUnaryCall(
           getChannel().newCall(getConnectMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Bool> isConnected(
-        br.edu.ufrn.grpc.Rda.RequestConnection request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Bool> isConnected(
+        br.ufrn.lii.grpc.Rda.RequestConnection request) {
       return futureUnaryCall(
           getChannel().newCall(getIsConnectedMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Nodes> browseNode(
-        br.edu.ufrn.grpc.Rda.RequestNode request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Nodes> browseNode(
+        br.ufrn.lii.grpc.Rda.RequestNode request) {
       return futureUnaryCall(
           getChannel().newCall(getBrowseNodeMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Group> createGroup(
-        br.edu.ufrn.grpc.Rda.RequestGroup request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Group> createGroup(
+        br.ufrn.lii.grpc.Rda.RequestGroup request) {
       return futureUnaryCall(
           getChannel().newCall(getCreateGroupMethod(), getCallOptions()), request);
     }
@@ -1089,72 +1089,72 @@ public final class RDAGrpc {
      * não tem na interface do collector
      * </pre>
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Bool> existsGroup(
-        br.edu.ufrn.grpc.Rda.RequestGroupName request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Bool> existsGroup(
+        br.ufrn.lii.grpc.Rda.RequestGroupName request) {
       return futureUnaryCall(
           getChannel().newCall(getExistsGroupMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Bool> removeGroup(
-        br.edu.ufrn.grpc.Rda.RequestGroupName request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Bool> removeGroup(
+        br.ufrn.lii.grpc.Rda.RequestGroupName request) {
       return futureUnaryCall(
           getChannel().newCall(getRemoveGroupMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.ItemResponse> addItems(
-        br.edu.ufrn.grpc.Rda.RequestItem request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.ItemResponse> addItems(
+        br.ufrn.lii.grpc.Rda.RequestItem request) {
       return futureUnaryCall(
           getChannel().newCall(getAddItemsMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.ItemResponse> removeItems(
-        br.edu.ufrn.grpc.Rda.RequestItem request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.ItemResponse> removeItems(
+        br.ufrn.lii.grpc.Rda.RequestItem request) {
       return futureUnaryCall(
           getChannel().newCall(getRemoveItemsMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.SingleValue> readCurrentValue(
-        br.edu.ufrn.grpc.Rda.RequestItemId request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.SingleValue> readCurrentValue(
+        br.ufrn.lii.grpc.Rda.RequestItemId request) {
       return futureUnaryCall(
           getChannel().newCall(getReadCurrentValueMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Values> readCurrentValues(
-        br.edu.ufrn.grpc.Rda.RequestGroupName request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Values> readCurrentValues(
+        br.ufrn.lii.grpc.Rda.RequestGroupName request) {
       return futureUnaryCall(
           getChannel().newCall(getReadCurrentValuesMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Bools> writeValues(
-        br.edu.ufrn.grpc.Rda.RequestWrite request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Bools> writeValues(
+        br.ufrn.lii.grpc.Rda.RequestWrite request) {
       return futureUnaryCall(
           getChannel().newCall(getWriteValuesMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.ItemProperties> getItemProperties(
-        br.edu.ufrn.grpc.Rda.RequestItemId request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.ItemProperties> getItemProperties(
+        br.ufrn.lii.grpc.Rda.RequestItemId request) {
       return futureUnaryCall(
           getChannel().newCall(getGetItemPropertiesMethod(), getCallOptions()), request);
     }
 
     /**
      */
-    public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Bool> disconnect(
-        br.edu.ufrn.grpc.Rda.RequestConnection request) {
+    public com.google.common.util.concurrent.ListenableFuture<br.ufrn.lii.grpc.Rda.Bool> disconnect(
+        br.ufrn.lii.grpc.Rda.RequestConnection request) {
       return futureUnaryCall(
           getChannel().newCall(getDisconnectMethod(), getCallOptions()), request);
     }
@@ -1194,64 +1194,64 @@ public final class RDAGrpc {
     public void invoke(Req request, io.grpc.stub.StreamObserver<Resp> responseObserver) {
       switch (methodId) {
         case METHODID_LIST_SERVERS:
-          serviceImpl.listServers((br.edu.ufrn.grpc.Rda.RequestHost) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Servers>) responseObserver);
+          serviceImpl.listServers((br.ufrn.lii.grpc.Rda.RequestHost) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Servers>) responseObserver);
           break;
         case METHODID_CONNECT:
-          serviceImpl.connect((br.edu.ufrn.grpc.Rda.RequestServer) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Connection>) responseObserver);
+          serviceImpl.connect((br.ufrn.lii.grpc.Rda.RequestServer) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Connection>) responseObserver);
           break;
         case METHODID_IS_CONNECTED:
-          serviceImpl.isConnected((br.edu.ufrn.grpc.Rda.RequestConnection) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool>) responseObserver);
+          serviceImpl.isConnected((br.ufrn.lii.grpc.Rda.RequestConnection) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool>) responseObserver);
           break;
         case METHODID_BROWSE_NODE:
-          serviceImpl.browseNode((br.edu.ufrn.grpc.Rda.RequestNode) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Nodes>) responseObserver);
+          serviceImpl.browseNode((br.ufrn.lii.grpc.Rda.RequestNode) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Nodes>) responseObserver);
           break;
         case METHODID_CREATE_GROUP:
-          serviceImpl.createGroup((br.edu.ufrn.grpc.Rda.RequestGroup) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Group>) responseObserver);
+          serviceImpl.createGroup((br.ufrn.lii.grpc.Rda.RequestGroup) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Group>) responseObserver);
           break;
         case METHODID_EXISTS_GROUP:
-          serviceImpl.existsGroup((br.edu.ufrn.grpc.Rda.RequestGroupName) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool>) responseObserver);
+          serviceImpl.existsGroup((br.ufrn.lii.grpc.Rda.RequestGroupName) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool>) responseObserver);
           break;
         case METHODID_START_STREAM:
-          serviceImpl.startStream((br.edu.ufrn.grpc.Rda.RequestGroupName) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.SingleValue>) responseObserver);
+          serviceImpl.startStream((br.ufrn.lii.grpc.Rda.RequestGroupName) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.SingleValue>) responseObserver);
           break;
         case METHODID_REMOVE_GROUP:
-          serviceImpl.removeGroup((br.edu.ufrn.grpc.Rda.RequestGroupName) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool>) responseObserver);
+          serviceImpl.removeGroup((br.ufrn.lii.grpc.Rda.RequestGroupName) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool>) responseObserver);
           break;
         case METHODID_ADD_ITEMS:
-          serviceImpl.addItems((br.edu.ufrn.grpc.Rda.RequestItem) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemResponse>) responseObserver);
+          serviceImpl.addItems((br.ufrn.lii.grpc.Rda.RequestItem) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemResponse>) responseObserver);
           break;
         case METHODID_REMOVE_ITEMS:
-          serviceImpl.removeItems((br.edu.ufrn.grpc.Rda.RequestItem) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemResponse>) responseObserver);
+          serviceImpl.removeItems((br.ufrn.lii.grpc.Rda.RequestItem) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemResponse>) responseObserver);
           break;
         case METHODID_READ_CURRENT_VALUE:
-          serviceImpl.readCurrentValue((br.edu.ufrn.grpc.Rda.RequestItemId) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.SingleValue>) responseObserver);
+          serviceImpl.readCurrentValue((br.ufrn.lii.grpc.Rda.RequestItemId) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.SingleValue>) responseObserver);
           break;
         case METHODID_READ_CURRENT_VALUES:
-          serviceImpl.readCurrentValues((br.edu.ufrn.grpc.Rda.RequestGroupName) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Values>) responseObserver);
+          serviceImpl.readCurrentValues((br.ufrn.lii.grpc.Rda.RequestGroupName) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Values>) responseObserver);
           break;
         case METHODID_WRITE_VALUES:
-          serviceImpl.writeValues((br.edu.ufrn.grpc.Rda.RequestWrite) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bools>) responseObserver);
+          serviceImpl.writeValues((br.ufrn.lii.grpc.Rda.RequestWrite) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bools>) responseObserver);
           break;
         case METHODID_GET_ITEM_PROPERTIES:
-          serviceImpl.getItemProperties((br.edu.ufrn.grpc.Rda.RequestItemId) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.ItemProperties>) responseObserver);
+          serviceImpl.getItemProperties((br.ufrn.lii.grpc.Rda.RequestItemId) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.ItemProperties>) responseObserver);
           break;
         case METHODID_DISCONNECT:
-          serviceImpl.disconnect((br.edu.ufrn.grpc.Rda.RequestConnection) request,
-              (io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool>) responseObserver);
+          serviceImpl.disconnect((br.ufrn.lii.grpc.Rda.RequestConnection) request,
+              (io.grpc.stub.StreamObserver<br.ufrn.lii.grpc.Rda.Bool>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -1275,7 +1275,7 @@ public final class RDAGrpc {
 
     @java.lang.Override
     public com.google.protobuf.Descriptors.FileDescriptor getFileDescriptor() {
-      return br.edu.ufrn.grpc.Rda.getDescriptor();
+      return br.ufrn.lii.grpc.Rda.getDescriptor();
     }
 
     @java.lang.Override

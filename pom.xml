@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>br.edu.ufrn</groupId>
-    <artifactId>collector-bridge</artifactId>
+    <artifactId>brcollecotor-rmi-bridge</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>

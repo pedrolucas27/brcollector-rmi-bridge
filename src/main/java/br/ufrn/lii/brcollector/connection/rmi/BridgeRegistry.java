@@ -1,6 +1,6 @@
 package br.ufrn.lii.brcollector.connection.rmi;
 
-import br.edu.ufrn.bridge.RequestBridgeImpl;
+import br.ufrn.lii.bridge.RequestBridgeImpl;
 
 import java.rmi.AlreadyBoundException;
 import java.rmi.RemoteException;

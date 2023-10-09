@@ -1,9 +1,9 @@
-package br.edu.ufrn.bridge;
+package br.ufrn.lii.bridge;
 
-import br.edu.ufrn.grpc.RDAGrpc;
-import br.edu.ufrn.grpc.RDAGrpc.RDABlockingStub;
-import br.edu.ufrn.grpc.RDAGrpc.RDAStub;
-import br.edu.ufrn.grpc.Rda.*;
+import br.ufrn.lii.grpc.RDAGrpc;
+import br.ufrn.lii.grpc.RDAGrpc.RDABlockingStub;
+import br.ufrn.lii.grpc.RDAGrpc.RDAStub;
+import br.ufrn.lii.grpc.Rda.*;
 import br.ufrn.lii.brcollector.connection.rmi.RequestRDA;
 import br.ufrn.lii.commonsdomain.GenericData;
 import br.ufrn.lii.commonsdomain.ProcessVariableSubscription;
