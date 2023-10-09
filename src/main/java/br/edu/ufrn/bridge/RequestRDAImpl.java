@@ -1,7 +1,8 @@
 package br.edu.ufrn.bridge;
 
 import br.edu.ufrn.grpc.RDAGrpc;
-import br.edu.ufrn.grpc.RDAGrpc.*;
+import br.edu.ufrn.grpc.RDAGrpc.RDABlockingStub;
+import br.edu.ufrn.grpc.RDAGrpc.RDAStub;
 import br.edu.ufrn.grpc.Rda.*;
 import br.ufrn.lii.brcollector.connection.rmi.RequestRDA;
 import br.ufrn.lii.commonsdomain.GenericData;
@@ -30,7 +31,6 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
     private ManagedChannel managedChannel;
     private Connection connection;
     private RDABlockingStub rdaBlockingStub;
-
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     protected RequestRDAImpl(String host, String server) throws RemoteException {
@@ -40,7 +40,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
         setup();
     }
 
-    private void setup(){
+    private void setup() {
         this.managedChannel = ManagedChannelBuilder
                 .forAddress("10.7.155.161", 5050)
                 .usePlaintext()
@@ -60,9 +60,9 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
         this.connection = this.rdaBlockingStub.connect(requestServer);
 
         boolean connectionEstablished = Objects.nonNull(this.connection);
-        if(connectionEstablished){
+        if (connectionEstablished) {
             logger.info("Conexão realizada.");
-        }else{
+        } else {
             logger.debug("Falha ao tentar estabelecer conexão.");
         }
 
@@ -102,24 +102,22 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public boolean supportsHierarchialListing() throws RemoteException {
-        int x = 0;
-        return false;
+        throw new UnsupportedOperationException("Método não suportado.");
     }
 
     @Override
     public List<TagItem> searchTagItems(String mask) throws RemoteException {
-        int a = 0;
-        return null;
+        throw new UnsupportedOperationException("Método não suportado.");
     }
 
     @Override
-        public List<TagItem> browseNode(TagItem node) throws RemoteException {
+    public List<TagItem> browseNode(TagItem node) throws RemoteException {
         isConnected();
 
         String strNode = Objects.isNull(node) ? "" : node.getIdStr();
         boolean hasChildren = Objects.equals(strNode, "") || node.hasChildren();
 
-        if(hasChildren){
+        if (hasChildren) {
             RequestNode requestNode = RequestNode.newBuilder()
                     .setConnectionId(this.connection.getConnectionId())
                     .setNode(strNode)
@@ -127,7 +125,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
             Nodes nodes = this.rdaBlockingStub.browseNode(requestNode);
 
             return nodes.getNodeList().stream()
-                    .map(this::nodeToTagItem)
+                    .map(this::toTagItem)
                     .collect(Collectors.toList());
         }
 
@@ -136,6 +134,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public TagInfo getTagInfo(TagItem tagItem) throws RemoteException {
+        logger.info("Buscando informações do item tag {}.", tagItem);
         isConnected();
 
         RequestItemId requestItemId = RequestItemId.newBuilder()
@@ -157,14 +156,14 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
     @Override
     public Map<String, TagInfo> getTagInfos(TagItem... tagItem) throws RemoteException {
         Map<String, TagInfo> tagInfos = new HashMap<>();
-        for(TagItem element : tagItem){
+        for (TagItem element : tagItem) {
             tagInfos.put(element.getIdStr(), this.getTagInfo(element));
         }
         return tagInfos;
     }
 
     @Override
-    public ProcessVariableSubscription createSubscription(String name, boolean active, int updateRate, float deadBand, RealtimeProcessCallback callback) throws RemoteException {
+    public ProcessVariableSubscription createSubscription(String name, boolean active, int updateRate, float deadBand, final RealtimeProcessCallback callback) throws RemoteException {
         logger.info("Preparando para realizar leitura assíncrona ...");
 
         isConnected();
@@ -177,9 +176,15 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
                 .build();
         Group group = this.rdaBlockingStub.createGroup(requestGroup);
 
+        startStream(callback, group.getGroupName());
+
+        return new ProcessVariableSubscription(name, active, deadBand, updateRate);
+    }
+
+    private void startStream(RealtimeProcessCallback callback, String groupName) {
         RequestGroupName requestGroupName = RequestGroupName.newBuilder()
                 .setConnectionId(this.connection.getConnectionId())
-                .setGroupName(group.getGroupName())
+                .setGroupName(groupName)
                 .build();
 
         try {
@@ -190,7 +195,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
                     logger.debug("Preparando envio de dado para o cliente: {} ", singleValue);
 
                     try {
-                        callback.onDataChange(getReadItem(singleValue));
+                        callback.onDataChange(toHashMapItem(singleValue));
                     } catch (RemoteException e) {
                         logger.error("Erro no envio do dado:" + e.getCause());
                     }
@@ -206,42 +211,44 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
                     logger.info("Leitura assíncrona encerrada.");
                 }
             });
+
+
         } catch (Exception ex) {
             logger.error("Erro na leitura assíncrona, motivo = " + ex.getCause());
         }
-
-        return new ProcessVariableSubscription(name, active, deadBand, updateRate);
     }
 
 
     @Override
     public boolean isSubscriptionActive(ProcessVariableSubscription subscription) throws RemoteException {
-        int h = 0;
-        return false;
+        return subscription.isActive();
     }
 
     @Override
     public boolean removeSubscription(ProcessVariableSubscription subscription) throws RemoteException {
-        int h = 0;
-        return false;
+        isConnected();
+        logger.info("Removendo subscrição...");
+        return this.removeGroup(new TagItemGroup(subscription.getName()));
     }
 
     @Override
     public List<Boolean> addItemsToSubscription(ProcessVariableSubscription subscription, TagItem... tagItem) throws RemoteException {
         isConnected();
-        logger.info("Adicionado...");
+        logger.info("Adicionado items na subscrição...");
         return this.addItemsToGroup(new TagItemGroup(subscription.getName()), tagItem);
     }
 
     @Override
     public List<Boolean> removeItemsFromSubscription(ProcessVariableSubscription subscription, TagItem... tagItem) throws RemoteException {
-        int h = 0;
-        return null;
+        isConnected();
+        logger.info("Removendo itens da subscrição...");
+        return this.removeItemsFromGroup(new TagItemGroup(subscription.getName(), Arrays.asList(tagItem)), tagItem);
     }
 
     @Override
     public TagItemGroup createGroup(String groupName) throws RemoteException {
         isConnected();
+        logger.info("Criando grupo...");
 
         RequestGroup requestGroup = RequestGroup.newBuilder()
                 .setGroupName(groupName)
@@ -249,12 +256,15 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
                 .build();
         Group group = this.rdaBlockingStub.createGroup(requestGroup);
 
+        logger.debug("Grupo criado -> {}", group);
+
         return new TagItemGroup(group.getGroupName());
     }
 
     @Override
     public boolean removeGroup(TagItemGroup group) throws RemoteException {
         isConnected();
+        logger.info("Removendo grupo...");
 
         RequestGroupName requestGroupName = RequestGroupName.newBuilder()
                 .setConnectionId(this.connection.getConnectionId())
@@ -273,11 +283,11 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
                 .setGroupName(group.getGroupName())
                 .addAllItemId(Arrays.stream(tagItem).map(TagItem::getIdStr).collect(Collectors.toList()))
                 .build();
-
         ItemResponse itemResponse = this.rdaBlockingStub.addItems(requestItem);
+
         return itemResponse.getResultList()
                 .stream()
-                .map(SingleAddItemResponse::getError)
+                .map(single -> !single.getError())
                 .collect(Collectors.toList());
     }
 
@@ -288,12 +298,13 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
         RequestItem requestItem = RequestItem.newBuilder()
                 .setConnectionId(this.connection.getConnectionId())
                 .setGroupName(group.getGroupName())
+                .addAllItemId(Arrays.stream(tagItem).map(TagItem::getIdStr).collect(Collectors.toList())) // ???? ou utilizar a lista de tags do group
                 .build();
 
         ItemResponse itemResponse = this.rdaBlockingStub.removeItems(requestItem);
         return itemResponse.getResultList()
                 .stream()
-                .map(SingleAddItemResponse::getError)
+                .map(single -> !single.getError())
                 .collect(Collectors.toList());
     }
 
@@ -307,7 +318,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
                 .build();
         SingleValue singleValue = this.rdaBlockingStub.readCurrentValue(requestItemId);
 
-        return this.buildProcessData(singleValue);
+        return this.toProcessData(singleValue);
     }
 
     @Override
@@ -320,27 +331,24 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
                 .build();
         Values values = this.rdaBlockingStub.readCurrentValues(requestGroupName);
 
-        return this.listToMapProcessData(values);
+        return this.toMapProcessData(values);
     }
 
     @Override
     public boolean writeValue(TagItem item, GenericData data) throws RemoteException {
-        int h = 0;
-        return false;
+        Map<TagItem, GenericData> tagItemToWrite = Collections.singletonMap(item, data);
+        List<Boolean> results = this.writeValues(tagItemToWrite);
+        if(Objects.nonNull(results) && !results.isEmpty()){
+            return results.get(0);
+        }
+        return Boolean.FALSE;
     }
 
     @Override
     public List<Boolean> writeValues(Map<TagItem, GenericData> tagItemsToWrite) throws RemoteException {
         isConnected();
 
-        List<WriteValue> writeValues = new ArrayList<>();
-        for(TagItem tagItem : tagItemsToWrite.keySet()){
-            WriteValue writeValue = WriteValue.newBuilder()
-                    .setItemId(tagItem.getIdStr())
-                    .setValue(tagItemsToWrite.get(tagItem).getStringValue())
-                    .build();
-            writeValues.add(writeValue);
-        }
+        List<WriteValue> writeValues = getWriteValues(tagItemsToWrite);
 
         RequestWrite requestWrite = RequestWrite.newBuilder()
                 .setConnectionId(this.connection.getConnectionId())
@@ -351,13 +359,25 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
         return bools.getResultList();
     }
 
+    private List<WriteValue> getWriteValues(Map<TagItem, GenericData> tagItemsToWrite) {
+        List<WriteValue> writeValues = new ArrayList<>();
+        for (TagItem tagItem : tagItemsToWrite.keySet()) {
+            WriteValue writeValue = WriteValue.newBuilder()
+                    .setItemId(tagItem.getIdStr())
+                    .setValue(tagItemsToWrite.get(tagItem).getStringValue())
+                    .build();
+            writeValues.add(writeValue);
+        }
+        return writeValues;
+    }
+
     private void validateGrpcConnection() throws RemoteException {
-        if(Objects.isNull(this.connection)){
+        if (Objects.isNull(this.connection)) {
             throw new RemoteException("Conexão nula.");
         }
     }
 
-    private TagItem nodeToTagItem(Node node){
+    private TagItem toTagItem(Node node) {
         TagItem tagItem = new TagItem();
         tagItem.setName(node.getItem());
         tagItem.setIdStr(node.getFullName());
@@ -365,13 +385,25 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
         return tagItem;
     }
 
-    private ProcessData buildProcessData(SingleValue singleValue){
+    private ProcessData toProcessData(SingleValue singleValue) {
         Data data = singleValue.getValue();
-        Quality quality = new Quality((short) data.getQualityValue());
+
+        Quality quality;
+        switch (data.getQuality()){
+            case GOOD:
+                quality =  new Quality((short) 0xC0);
+                break;
+            case BAD:
+                quality = new Quality((short) 0x00);
+                break;
+            default:
+                quality = new Quality((short) 0x40);
+        };
+
         return new ProcessData(new Date(), new GenericData(data.getValue()), quality);
     }
 
-    private Map<TagItem, ProcessData> listToMapProcessData(Values values){
+    private Map<TagItem, ProcessData> toMapProcessData(Values values) {
         Map<TagItem, ProcessData> processDataMap = new HashMap<>();
 
         values.getValueList().forEach(singleValue -> {
@@ -379,20 +411,21 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
             tagItem.setIdStr(singleValue.getItemId());
             tagItem.setName(singleValue.getItemId());
 
-            processDataMap.put(tagItem, this.buildProcessData(singleValue));
+            processDataMap.put(tagItem, this.toProcessData(singleValue));
         });
 
         return processDataMap;
     }
 
-    private HashMap<TagItem, ProcessData> getReadItem(SingleValue singleValue){
+    private HashMap<TagItem, ProcessData> toHashMapItem(SingleValue singleValue) {
         TagItem tagItem = new TagItem();
         tagItem.setIdStr(singleValue.getItemId());
         tagItem.setName(singleValue.getItemId());
 
-        return new HashMap<TagItem, ProcessData>(){{
-            put(tagItem, buildProcessData(singleValue));
+        return new HashMap<TagItem, ProcessData>() {{
+            put(tagItem, toProcessData(singleValue));
         }};
-
     }
+
+
 }

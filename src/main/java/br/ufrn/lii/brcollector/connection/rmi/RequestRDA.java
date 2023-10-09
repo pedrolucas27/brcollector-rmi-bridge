@@ -141,7 +141,7 @@ public interface RequestRDA extends Connection {
      * item na mesma ordem em que for passado para a função
      * @throws RemoteException Exceção disparada em caso de falha de comunicação com o BR-Collector
      */
-    List<Boolean> addItemsToGroup(TagItemGroup group, TagItem... tagItem) throws RemoteException;
+    List<Boolean> addItemsToGroup(TagItemGroup group, TagItem... tagItem) throws RemoteException, InterruptedException;
 
     /**
      * Remove um ou mais itens de um grupo.

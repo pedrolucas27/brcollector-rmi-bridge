@@ -576,6 +576,9 @@ public final class RDAGrpc {
     }
 
     /**
+     * <pre>
+     * não tem na interface do collector
+     * </pre>
      */
     public void existsGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request,
         io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
@@ -583,6 +586,9 @@ public final class RDAGrpc {
     }
 
     /**
+     * <pre>
+     * não tem na interface do collector
+     * </pre>
      */
     public void startStream(br.edu.ufrn.grpc.Rda.RequestGroupName request,
         io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.SingleValue> responseObserver) {
@@ -811,6 +817,9 @@ public final class RDAGrpc {
     }
 
     /**
+     * <pre>
+     * não tem na interface do collector
+     * </pre>
      */
     public void existsGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request,
         io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.Bool> responseObserver) {
@@ -819,6 +828,9 @@ public final class RDAGrpc {
     }
 
     /**
+     * <pre>
+     * não tem na interface do collector
+     * </pre>
      */
     public void startStream(br.edu.ufrn.grpc.Rda.RequestGroupName request,
         io.grpc.stub.StreamObserver<br.edu.ufrn.grpc.Rda.SingleValue> responseObserver) {
@@ -941,6 +953,9 @@ public final class RDAGrpc {
     }
 
     /**
+     * <pre>
+     * não tem na interface do collector
+     * </pre>
      */
     public br.edu.ufrn.grpc.Rda.Bool existsGroup(br.edu.ufrn.grpc.Rda.RequestGroupName request) {
       return blockingUnaryCall(
@@ -948,6 +963,9 @@ public final class RDAGrpc {
     }
 
     /**
+     * <pre>
+     * não tem na interface do collector
+     * </pre>
      */
     public java.util.Iterator<br.edu.ufrn.grpc.Rda.SingleValue> startStream(
         br.edu.ufrn.grpc.Rda.RequestGroupName request) {
@@ -1067,6 +1085,9 @@ public final class RDAGrpc {
     }
 
     /**
+     * <pre>
+     * não tem na interface do collector
+     * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<br.edu.ufrn.grpc.Rda.Bool> existsGroup(
         br.edu.ufrn.grpc.Rda.RequestGroupName request) {
