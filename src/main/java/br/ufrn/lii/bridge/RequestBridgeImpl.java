@@ -56,7 +56,7 @@ public class RequestBridgeImpl extends UnicastRemoteObject implements Request {
 
     @Override
     public RequestRDA getRequestRDA(String serverName) throws RemoteException {
-        return new RequestRDAImpl("localhost", "Graybox.Simulator.1");
+        return new RequestRDAImpl("localhost", "Matrikon.OPC.Simulation.1");
     }
 
     @Override

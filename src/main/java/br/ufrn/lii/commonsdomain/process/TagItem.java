@@ -54,17 +54,6 @@ public class TagItem implements Serializable, Comparable<TagItem> {
             this.id = id;
         }
     }
-    /*
-     public void setWriteOrReadAble(int dwAcessRigths) {
-     if ((dwAcessRigths & READABLE) == READABLE) {
-     canRead = true;
-     }
-
-     if ((dwAcessRigths & WRITEABLE) == WRITEABLE) {
-     canWrite = true;
-     }
-     }
-     */
 
     public String getName() {
         return name;
