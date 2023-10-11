@@ -71,7 +71,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
     @Override
     public boolean disconnect() throws RemoteException {
         logger.info("Fechando a conexão com o servidor = {}", this.server);
-        isConnected();
+        validateGrpcConnection();
 
         RequestConnection requestConnection = RequestConnection.newBuilder()
                 .setConnectionId(this.connection.getConnectionId())
@@ -205,8 +205,6 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
                 @Override
                 public void onCompleted() { logger.info("Leitura assíncrona encerrada."); }
             });
-
-
         } catch (Exception ex) {
             logger.error("Erro na leitura assíncrona, motivo = " + ex.getCause());
         }
@@ -220,29 +218,29 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public boolean removeSubscription(ProcessVariableSubscription subscription) throws RemoteException {
-        isConnected();
         logger.info("Removendo subscrição...");
+        isConnected();
         return this.removeGroup(new TagItemGroup(subscription.getName()));
     }
 
     @Override
     public List<Boolean> addItemsToSubscription(ProcessVariableSubscription subscription, TagItem... tagItem) throws RemoteException {
+        logger.info("Adicionado itens na subscrição...");
         isConnected();
-        logger.info("Adicionado items na subscrição...");
         return this.addItemsToGroup(new TagItemGroup(subscription.getName()), tagItem);
     }
 
     @Override
     public List<Boolean> removeItemsFromSubscription(ProcessVariableSubscription subscription, TagItem... tagItem) throws RemoteException {
-        isConnected();
         logger.info("Removendo itens da subscrição...");
+        isConnected();
         return this.removeItemsFromGroup(new TagItemGroup(subscription.getName(), Arrays.asList(tagItem)), tagItem);
     }
 
     @Override
     public TagItemGroup createGroup(String groupName) throws RemoteException {
-        isConnected();
         logger.info("Criando grupo...");
+        isConnected();
 
         RequestGroup requestGroup = RequestGroup.newBuilder()
                 .setGroupName(groupName)
@@ -257,8 +255,8 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public boolean removeGroup(TagItemGroup group) throws RemoteException {
-        isConnected();
         logger.info("Removendo grupo...");
+        isConnected();
 
         RequestGroupName requestGroupName = RequestGroupName.newBuilder()
                 .setConnectionId(this.connection.getConnectionId())
