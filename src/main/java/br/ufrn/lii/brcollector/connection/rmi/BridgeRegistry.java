@@ -11,7 +11,6 @@ public class BridgeRegistry {
 
     public static void main(String[] args) {
         try {
-
             Registry registry = LocateRegistry.createRegistry(1098);
             registry.bind("bridge", new RequestBridgeImpl());
 
