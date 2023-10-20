@@ -18,14 +18,11 @@ public class Bridge {
 
     public static void main(String[] args) throws RemoteException, AlreadyBoundException {
         /*
-        1 - Inicia procurando arquivo xml de configuração em config (pasta externa)
-        2 - Encontrou ?
-           Sim -> Converte para Arquivo de Configuração Json
-           Não -> Segue
-
-        3 - Inicia busca pelo o arquivo json de configuração afim de extrair as informações
-
-
+            1 - Inicia procurando arquivo xml de configuração em config (pasta externa)
+            2 - Encontrou ?
+                Sim -> Converte para Arquivo de Configuração Json
+                Não -> Segue
+            3 - Inicia busca pelo o arquivo json de configuração afim de extrair as informações
          */
         // checa se existe configuração para o serviço
 
