@@ -15,9 +15,9 @@ public class RequestBridgeImpl extends UnicastRemoteObject implements Request {
 
     private OpcConfig opcConfig;
 
-    public RequestBridgeImpl() throws RemoteException {
+    public RequestBridgeImpl(OpcConfig opcConfig) throws RemoteException {
         super();
-        this.opcConfig = getOpcConfig();
+        this.opcConfig = opcConfig;
     }
 
     @Override
@@ -69,14 +69,6 @@ public class RequestBridgeImpl extends UnicastRemoteObject implements Request {
     @Override
     public RequestAD getRequestAD(String serverName) throws RemoteException {
         throw new UnsupportedOperationException();
-    }
-
-    private OpcConfig getOpcConfig() throws RuntimeException {
-        try {
-            return RDAConfigurationJsonReader.convertJsonToOpcConfig("config.json");
-        }catch (JsonProcessingException ex){
-            throw new RuntimeException(ex.getMessage(), ex);
-        }
     }
 
 }

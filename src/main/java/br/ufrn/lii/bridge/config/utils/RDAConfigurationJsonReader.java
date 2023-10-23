@@ -4,30 +4,53 @@ import br.ufrn.lii.bridge.config.OpcConfig;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
 public class RDAConfigurationJsonReader {
 
-    private static Map<String, Object> readJsonOpcConfig(String name) throws RuntimeException {
-        try (InputStream inputStream = RDAConfigurationJsonReader.class.getClassLoader().getResourceAsStream(name)) {
-            if (inputStream != null) {
-                return new ObjectMapper().readValue(inputStream, new TypeReference<HashMap<String, Object>>() {});
-            } else {
-                throw new IOException("Config file not found");
-            }
-        } catch (IOException e) {
-            throw new RuntimeException("Error while reading config.json", e);
+    private static final Logger logger = LoggerFactory.getLogger(RDAConfigurationJsonReader.class);
+
+    private Path pathConfig;
+
+    public RDAConfigurationJsonReader(Path pathConfig){
+        this.pathConfig = pathConfig;
+    }
+
+    public Map<String, Object> readJsonOpcConfig(String name) throws RuntimeException, IOException {
+        logger.info("Lendo arquivo de configuração json: "+name);
+
+        Path jsonPath = pathConfig.resolve(name);
+
+        if (!Files.exists(jsonPath)) {
+            logger.error("Arquivo Json não encontrado: " + jsonPath);
+            throw new IOException("Arquivo de configuração Json não encontrado: " + name);
+        }
+
+        try (InputStream inputStream = Files.newInputStream(jsonPath)) {
+            return new ObjectMapper().readValue(inputStream, new TypeReference<HashMap<String, Object>>() {});
         }
     }
 
-    public static OpcConfig convertJsonToOpcConfig(String name) throws JsonProcessingException {
-        String jsonString = convertToString(readJsonOpcConfig(name));
-        return new ObjectMapper().readValue(jsonString, OpcConfig.class);
+    public OpcConfig convertJsonToOpcConfig(String name) throws IOException {
+        logger.info("Convertendo configuração json: " + name);
+
+        try {
+            String jsonString = convertToString(readJsonOpcConfig(name));
+            return new ObjectMapper().readValue(jsonString, OpcConfig.class);
+        } catch (JsonProcessingException e) {
+            logger.error("Erro ao converter JSON para OpcConfig: " + e.getMessage());
+            throw new IOException("Erro ao converter JSON para OpcConfig: " + e.getMessage());
+        }
     }
+
 
     private static String convertToString(Map<String, Object> data) throws RuntimeException{
         ObjectMapper objectMapper = new ObjectMapper();

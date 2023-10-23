@@ -1,9 +1,15 @@
 package br.ufrn.lii.brcollector.connection.rmi;
 
 import br.ufrn.lii.bridge.RequestBridgeImpl;
+import br.ufrn.lii.bridge.config.OpcConfig;
+import br.ufrn.lii.bridge.config.utils.RDAConfigurationJsonReader;
+import br.ufrn.lii.bridge.config.utils.XmlConfigurationConverter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.xml.sax.SAXException;
 
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -16,28 +22,18 @@ public class Bridge {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public static void main(String[] args) throws RemoteException, AlreadyBoundException {
-        /*
-            1 - Inicia procurando arquivo xml de configuração em config (pasta externa)
-            2 - Encontrou ?
-                Sim -> Converte para Arquivo de Configuração Json
-                Não -> Segue
-            3 - Inicia busca pelo o arquivo json de configuração afim de extrair as informações
-         */
-        // checa se existe configuração para o serviço
+    public static void main(String[] args) throws IOException, AlreadyBoundException, ParserConfigurationException, SAXException {
+        Path parentDirectory = Paths.get(System.getProperty("user.dir")).resolve("config");
 
+        if(!Files.exists(parentDirectory.resolve("config.json"))){
+            XmlConfigurationConverter converter = new XmlConfigurationConverter(parentDirectory);
+            converter.convertToNewBrCollectorConfig("configs-service-BRCollector.xml");
+        }
 
-        new Bridge().registry(new RequestBridgeImpl());
+        RDAConfigurationJsonReader reader = new RDAConfigurationJsonReader(parentDirectory);
+        OpcConfig opcConfig = reader.convertJsonToOpcConfig("config.json");
 
-        Path parentDirectory = Paths.get(System.getProperty("user.dir"));;
-
-        // Crie um objeto Path para o subdiretório
-        Path subDirectory = parentDirectory.resolve("config");
-
-
-        //Validando existencia
-        //System.out.println(Files.exists(subDirectory));
-
+        new Bridge().registry(new RequestBridgeImpl(opcConfig));
     }
 
     public void registry(RequestBridgeImpl requestImpl) throws RemoteException, AlreadyBoundException {

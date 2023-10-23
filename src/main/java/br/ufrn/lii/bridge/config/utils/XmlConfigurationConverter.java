@@ -18,10 +18,18 @@ import javax.xml.parsers.ParserConfigurationException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class XmlConfigurationConverter {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private Path pathConfig;
+
+    public XmlConfigurationConverter(Path pathConfig){
+        this.pathConfig = pathConfig;
+    }
 
     public void convertToNewBrCollectorConfig(String xmlName) throws ParserConfigurationException, IOException, SAXException {
         logger.info("Iniciando a conversão de configuração XML para o novo formato BrCollector...");
@@ -42,7 +50,10 @@ public class XmlConfigurationConverter {
 
         ObjectNode jsonNodes = new ObjectMapper().createObjectNode();
         jsonNodes.set("connection", connectionJson);
-        jsonNodes.set("rda", rdaJson);
+
+        ObjectNode rdaObject = new ObjectMapper().createObjectNode();
+        rdaObject.set("servers", rdaJson);
+        jsonNodes.set("rda", rdaObject);
 
         String jsonString = new ObjectMapper()
                 .writerWithDefaultPrettyPrinter()
@@ -53,24 +64,28 @@ public class XmlConfigurationConverter {
     }
 
     private void createJsonConfigFile(String content) throws IOException {
-        try (FileWriter fileWriter = new FileWriter("exemplo.json")) {
+        final String FINAL_PATH = pathConfig.resolve("config.json").toString();
+        try (FileWriter fileWriter = new FileWriter(FINAL_PATH)) {
             fileWriter.write(content);
             fileWriter.close();
-            logger.info("Arquivo criado em ...");
+            logger.info("Arquivo criado em ... ".concat(pathConfig.toString()));
         }
     }
 
     private Document parseXmlDocument(String xmlName) throws IOException, ParserConfigurationException, SAXException {
         logger.info("Convertendo XML em Document...");
 
-        InputStream inputStream = XmlConfigurationConverter.class.getClassLoader().getResourceAsStream(xmlName);
-        if (inputStream == null) {
-            logger.error("Referência de arquivo não localizada.");
-            throw new IOException("XML file not found in the resources directory.");
+        Path xmlPath = pathConfig.resolve(xmlName);
+
+        if (!Files.exists(xmlPath)) {
+            logger.error("Arquivo XML não encontrado: " + xmlPath);
+            throw new IOException("Arquivo XML não encontrado: " + xmlPath);
         }
 
-        DocumentBuilder documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
-        return documentBuilder.parse(inputStream);
+        try (InputStream inputStream = Files.newInputStream(xmlPath)) {
+            DocumentBuilder documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+            return documentBuilder.parse(inputStream);
+        }
     }
 
     private Node findListGroupsNode(NodeList nodeList) {

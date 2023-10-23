@@ -1,0 +1,52 @@
+<br.ufrn.lii.brcollector.modelo.dominio.Configurator>
+  <slotHistoryAE>
+    <listGroups/>
+  </slotHistoryAE>
+  <slotHistoryDA>
+    <listGroups/>
+  </slotHistoryDA>
+  <slotRealTimeAE>
+    <listGroups/>
+  </slotRealTimeAE>
+  <slotRealTimeDA>
+    <listGroups>
+      <br.ufrn.lii.brcollector.modelo.dominio.RedundantGroup>
+        <primaryServer class="br.ufrn.lii.brcollector.modelo.dominio.servers.ServerOPCDANativo">
+          <hostServer>localhost</hostServer>
+          <serverName>Matrikon.OPC.Simulation.1</serverName>
+          <parentGroup reference="../.."/>
+          <primaryServer>true</primaryServer>
+        </primaryServer>
+        <redundancy>true</redundancy>
+        <groupName>matrikon</groupName>
+        <slot class="br.ufrn.lii.brcollector.modelo.dominio.slots.SlotRealtimeDA" reference="../../.."/>
+      </br.ufrn.lii.brcollector.modelo.dominio.RedundantGroup>
+      <br.ufrn.lii.brcollector.modelo.dominio.RedundantGroup>
+        <primaryServer class="br.ufrn.lii.brcollector.modelo.dominio.servers.ServerOPCDANativo">
+          <hostServer>localhost</hostServer>
+          <serverName>Graybox.Simulator.1</serverName>
+          <parentGroup reference="../.."/>
+          <primaryServer>true</primaryServer>
+        </primaryServer>
+        <redundancy>false</redundancy>
+        <groupName>graybox</groupName>
+        <slot class="br.ufrn.lii.brcollector.modelo.dominio.slots.SlotRealtimeDA" reference="../../.."/>
+      </br.ufrn.lii.brcollector.modelo.dominio.RedundantGroup>
+    </listGroups>
+  </slotRealTimeDA>
+  <slotAlarmDocumentation>
+    <listGroups/>
+  </slotAlarmDocumentation>
+  <listSlots>
+    <br.ufrn.lii.brcollector.modelo.dominio.slots.SlotHistoryAE reference="../../slotHistoryAE"/>
+    <br.ufrn.lii.brcollector.modelo.dominio.slots.SlotHistoryDA reference="../../slotHistoryDA"/>
+    <br.ufrn.lii.brcollector.modelo.dominio.slots.SlotRealtimeAE reference="../../slotRealTimeAE"/>
+    <br.ufrn.lii.brcollector.modelo.dominio.slots.SlotRealtimeDA reference="../../slotRealTimeDA"/>
+    <br.ufrn.lii.brcollector.modelo.dominio.slots.SlotAlarmDoc reference="../../slotAlarmDocumentation"/>
+  </listSlots>
+  <dataServerInfo>
+    <identifier>lii</identifier>
+    <port>1234</port>
+    <specifyObectPort>false</specifyObectPort>
+  </dataServerInfo>
+</br.ufrn.lii.brcollector.modelo.dominio.Configurator>
