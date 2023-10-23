@@ -16,7 +16,7 @@ import java.util.Map;
 
 public class RDAConfigurationJsonReader {
 
-    private static final Logger logger = LoggerFactory.getLogger(RDAConfigurationJsonReader.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(RDAConfigurationJsonReader.class);
 
     private Path pathConfig;
 
@@ -25,12 +25,12 @@ public class RDAConfigurationJsonReader {
     }
 
     public Map<String, Object> readJsonOpcConfig(String name) throws RuntimeException, IOException {
-        logger.info("Lendo arquivo de configuração json: "+name);
+        LOGGER.info("Lendo arquivo de configuração json: "+name);
 
         Path jsonPath = pathConfig.resolve(name);
 
         if (!Files.exists(jsonPath)) {
-            logger.error("Arquivo Json não encontrado: " + jsonPath);
+            LOGGER.error("Arquivo Json não encontrado: " + jsonPath);
             throw new IOException("Arquivo de configuração Json não encontrado: " + name);
         }
 
@@ -40,13 +40,13 @@ public class RDAConfigurationJsonReader {
     }
 
     public OpcConfig convertJsonToOpcConfig(String name) throws IOException {
-        logger.info("Convertendo configuração json: " + name);
+        LOGGER.info("Convertendo configuração json: " + name);
 
         try {
             String jsonString = convertToString(readJsonOpcConfig(name));
             return new ObjectMapper().readValue(jsonString, OpcConfig.class);
         } catch (JsonProcessingException e) {
-            logger.error("Erro ao converter JSON para OpcConfig: " + e.getMessage());
+            LOGGER.error("Erro ao converter JSON para OpcConfig: " + e.getMessage());
             throw new IOException("Erro ao converter JSON para OpcConfig: " + e.getMessage());
         }
     }

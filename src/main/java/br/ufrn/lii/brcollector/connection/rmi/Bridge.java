@@ -20,7 +20,7 @@ import java.rmi.registry.Registry;
 
 public class Bridge {
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger LOGGER = LoggerFactory.getLogger(this.getClass());
 
     public static void main(String[] args) throws IOException, AlreadyBoundException, ParserConfigurationException, SAXException {
         Path parentDirectory = Paths.get(System.getProperty("user.dir")).resolve("config");
@@ -37,11 +37,11 @@ public class Bridge {
     }
 
     public void registry(RequestBridgeImpl requestImpl) throws RemoteException, AlreadyBoundException {
-        logger.info("Iniciando o registro do serviço RMI...");
+        LOGGER.info("Iniciando o registro do serviço RMI...");
 
         Registry registry = LocateRegistry.createRegistry(1098);
         registry.bind("bridge", requestImpl);
 
-        logger.info("Registro do serviço RMI concluído com sucesso.");
+        LOGGER.info("Registro do serviço RMI concluído com sucesso.");
     }
 }

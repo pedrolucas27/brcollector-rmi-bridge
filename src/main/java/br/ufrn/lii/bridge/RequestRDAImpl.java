@@ -34,7 +34,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
     private ManagedChannel managedChannel;
     private Connection connection;
     private RDABlockingStub rdaBlockingStub;
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger LOGGER = LoggerFactory.getLogger(this.getClass());
 
     protected RequestRDAImpl(String host, String server, ServerConnection grpcServerConnection) throws RemoteException {
         super();
@@ -52,7 +52,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public boolean connect() throws RemoteException {
-        logger.info("Preparando conexão no servidor = {}", this.server);
+        LOGGER.info("Preparando conexão no servidor = {}", this.server);
         this.rdaBlockingStub = RDAGrpc.newBlockingStub(this.managedChannel);
 
         RequestServer requestServer = RequestServer.newBuilder()
@@ -63,9 +63,9 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
         boolean connectionEstablished = Objects.nonNull(this.connection);
         if (connectionEstablished) {
-            logger.info("Conexão realizada.");
+            LOGGER.info("Conexão realizada.");
         } else {
-            logger.debug("Falha ao tentar estabelecer conexão.");
+            LOGGER.debug("Falha ao tentar estabelecer conexão.");
         }
 
         return connectionEstablished;
@@ -73,7 +73,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public boolean disconnect() throws RemoteException {
-        logger.info("Fechando a conexão com o servidor = {}", this.server);
+        LOGGER.info("Fechando a conexão com o servidor = {}", this.server);
         validateParameter(this.connection);
 
         RequestConnection requestConnection = RequestConnection.newBuilder()
@@ -86,7 +86,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public boolean isConnected() throws RemoteException {
-        logger.info("Checando conexão...");
+        LOGGER.info("Checando conexão...");
         validateParameter(this.connection);
 
         RequestConnection requestConnection = RequestConnection.newBuilder()
@@ -113,7 +113,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public List<TagItem> browseNode(TagItem node) throws RemoteException {
-        logger.info("Listando nó's da tag {} ...", node);
+        LOGGER.info("Listando nó's da tag {} ...", node);
 
         if(Objects.nonNull(node) && !node.hasChildren()) return Collections.emptyList();
 
@@ -135,7 +135,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public TagInfo getTagInfo(TagItem tagItem) throws RemoteException {
-        logger.info("Buscando informações do item tag = {}.", tagItem);
+        LOGGER.info("Buscando informações do item tag = {}.", tagItem);
         validateParameter(tagItem);
 
         try {
@@ -152,7 +152,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public Map<String, TagInfo> getTagInfos(TagItem... tagItem) throws RemoteException {
-        logger.info("Detalhando tags ...");
+        LOGGER.info("Detalhando tags ...");
         validateParameter(tagItem);
 
         Map<String, TagInfo> tagInfos = new HashMap<>();
@@ -166,7 +166,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public ProcessVariableSubscription createSubscription(String name, boolean active, int updateRate, float deadBand, final RealtimeProcessCallback callback) throws RemoteException {
-        logger.info("Preparando para realizar leitura assíncrona ...");
+        LOGGER.info("Preparando para realizar leitura assíncrona ...");
         validateParameter(name);
 
         try {
@@ -198,26 +198,26 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
             stub.startStream(requestGroupName, new StreamObserver<SingleValue>() {
                 @Override
                 public void onNext(SingleValue singleValue) {
-                    logger.debug("Preparando envio de dado para o cliente: {} ", singleValue);
+                    LOGGER.debug("Preparando envio de dado para o cliente: {} ", singleValue);
                     try {
                         callback.onDataChange(toHashMapItem(singleValue));
                     } catch (RemoteException e) {
-                        logger.error("Erro no envio do dado:" + e.getCause());
+                        LOGGER.error("Erro no envio do dado:" + e.getCause());
                     }
                 }
 
                 @Override
                 public void onError(Throwable throwable) {
-                    logger.error("Erro no fluxo gRPC: " + throwable.getMessage());
+                    LOGGER.error("Erro no fluxo gRPC: " + throwable.getMessage());
                 }
 
                 @Override
                 public void onCompleted() {
-                    logger.info("Leitura assíncrona encerrada.");
+                    LOGGER.info("Leitura assíncrona encerrada.");
                 }
             });
         } catch (Exception ex) {
-            logger.error("Erro na leitura assíncrona, motivo: " + ex.getCause());
+            LOGGER.error("Erro na leitura assíncrona, motivo: " + ex.getCause());
         }
     }
 
@@ -229,25 +229,25 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public boolean removeSubscription(ProcessVariableSubscription subscription) throws RemoteException {
-        logger.info("Removendo subscrição...");
+        LOGGER.info("Removendo subscrição...");
         return this.removeGroup(new TagItemGroup(subscription.getName()));
     }
 
     @Override
     public List<Boolean> addItemsToSubscription(ProcessVariableSubscription subscription, TagItem... tagItem) throws RemoteException {
-        logger.info("Adicionado itens na subscrição...");
+        LOGGER.info("Adicionado itens na subscrição...");
         return this.addItemsToGroup(new TagItemGroup(subscription.getName()), tagItem);
     }
 
     @Override
     public List<Boolean> removeItemsFromSubscription(ProcessVariableSubscription subscription, TagItem... tagItem) throws RemoteException {
-        logger.info("Removendo itens da subscrição...");
+        LOGGER.info("Removendo itens da subscrição...");
         return this.removeItemsFromGroup(new TagItemGroup(subscription.getName(), Arrays.asList(tagItem)), tagItem);
     }
 
     @Override
     public TagItemGroup createGroup(String groupName) throws RemoteException {
-        logger.info("Criando grupo...");
+        LOGGER.info("Criando grupo...");
         validateParameter(groupName);
 
         if(this.groupAlreadyExists(groupName)){
@@ -268,7 +268,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public boolean removeGroup(TagItemGroup group) throws RemoteException {
-        logger.info("Removendo grupo...");
+        LOGGER.info("Removendo grupo...");
         validateParameter(group);
 
         try {
@@ -284,7 +284,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public List<Boolean> addItemsToGroup(TagItemGroup group, TagItem... tagItem) throws RemoteException {
-        logger.info("Adicionando itens ao grupo = {} ...", group);
+        LOGGER.info("Adicionando itens ao grupo = {} ...", group);
         validateItemsToGroup(group, tagItem);
 
         try{
@@ -306,11 +306,11 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public List<Boolean> removeItemsFromGroup(TagItemGroup group, TagItem... tagItem) throws RemoteException {
-        logger.info("Removendo itens do grupo = {} ...", group);
+        LOGGER.info("Removendo itens do grupo = {} ...", group);
         validateItemsToGroup(group, tagItem);
 
         if(tagItem.length == 0){
-            logger.info("Não foram informados itens a serem removidos ...");
+            LOGGER.info("Não foram informados itens a serem removidos ...");
             boolean result = this.removeGroup(group);
             return Collections.singletonList(result);
         }
@@ -334,7 +334,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public ProcessData getCurrentValue(TagItem item) throws RemoteException {
-        logger.debug("Lendo tag = {} ...", item);
+        LOGGER.debug("Lendo tag = {} ...", item);
         validateParameter(item);
 
         try {
@@ -351,7 +351,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public Map<TagItem, ProcessData> getCurrentValues(TagItemGroup tagGroup) throws RemoteException {
-        logger.debug("Lendo grupo = {} ...", tagGroup);
+        LOGGER.debug("Lendo grupo = {} ...", tagGroup);
         validateParameter(tagGroup);
 
         try {
@@ -378,7 +378,7 @@ public class RequestRDAImpl extends UnicastRemoteObject implements RequestRDA {
 
     @Override
     public List<Boolean> writeValues(Map<TagItem, GenericData> tagItemsToWrite) throws RemoteException {
-        logger.info("Escrevendo no(s) tag(s) ...");
+        LOGGER.info("Escrevendo no(s) tag(s) ...");
         validateParameter(tagItemsToWrite);
 
         try {
