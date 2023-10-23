@@ -72,7 +72,7 @@ public class OpcBridgeTest {
         }
 
         RDAConfigurationJsonReader reader = new RDAConfigurationJsonReader(parentDirectory);
-        OpcConfig opcConfig = reader.convertJsonToOpcConfig("config.json");
+        return reader.convertJsonToOpcConfig("config.json");
     }
 
     @After
