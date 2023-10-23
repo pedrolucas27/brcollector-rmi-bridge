@@ -3,6 +3,9 @@ package br.ufrn.lii;
 import br.ufrn.lii.brcollector.connection.rmi.Bridge;
 import br.ufrn.lii.brcollector.connection.rmi.RequestRDA;
 import br.ufrn.lii.bridge.RequestBridgeImpl;
+import br.ufrn.lii.bridge.config.OpcConfig;
+import br.ufrn.lii.bridge.config.utils.RDAConfigurationJsonReader;
+import br.ufrn.lii.bridge.config.utils.XmlConfigurationConverter;
 import br.ufrn.lii.client.RdaBridge;
 import br.ufrn.lii.commonsdomain.GenericData;
 import br.ufrn.lii.commonsdomain.TagItemGroup;
@@ -16,7 +19,13 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
+import org.xml.sax.SAXException;
 
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,7 +40,8 @@ public class OpcBridgeTest {
     @BeforeClass
     public static void setUpOpcBridge() throws Exception {
         // Inicializa a bridge
-        new Bridge().registry(new RequestBridgeImpl());
+        OpcConfig opcConfig = getOpcConfig();
+        new Bridge().registry(new RequestBridgeImpl(opcConfig));
 
         // Cria um cliente rmi
         RdaBridge bridge = new RdaBridge("localhost", 1098, "bridge");
@@ -51,6 +61,18 @@ public class OpcBridgeTest {
 
             requestRDAS.put(serverName, rda);
         }
+    }
+
+    private static OpcConfig getOpcConfig() throws ParserConfigurationException, IOException, SAXException {
+        Path parentDirectory = Paths.get(System.getProperty("user.dir")).resolve("config");
+
+        if(!Files.exists(parentDirectory.resolve("config.json"))){
+            XmlConfigurationConverter converter = new XmlConfigurationConverter(parentDirectory);
+            converter.convertToNewBrCollectorConfig("configs-service-BRCollector.xml");
+        }
+
+        RDAConfigurationJsonReader reader = new RDAConfigurationJsonReader(parentDirectory);
+        OpcConfig opcConfig = reader.convertJsonToOpcConfig("config.json");
     }
 
     @After
